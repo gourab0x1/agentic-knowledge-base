@@ -1,0 +1,41 @@
+import { RootProvider } from 'fumadocs-ui/provider/next';
+import './global.css';
+import { Inter, Manrope } from 'next/font/google';
+import type { Metadata } from 'next';
+
+const inter = Inter({
+  subsets: ['latin'],
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-heading',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://kynetiq-fumadocs-prototype.vercel.app'),
+  title: {
+    default: 'Kynetiq Labs Knowledge Base',
+    template: '%s | Kynetiq Labs',
+  },
+  description:
+    'A free, open documentation library for AI-native marketing, GTM, SEO, GEO, and AEO - organized as a knowledge graph, not a blog.',
+  icons: {
+    icon: '/favicon.svg',
+  },
+};
+
+export default function Layout({ children }: LayoutProps<'/'>) {
+  return (
+    <html
+      lang="en"
+      className={`${inter.className} ${manrope.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="flex flex-col min-h-screen">
+        <RootProvider>{children}</RootProvider>
+      </body>
+    </html>
+  );
+}

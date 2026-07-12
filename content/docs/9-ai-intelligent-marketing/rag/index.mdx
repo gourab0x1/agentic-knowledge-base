@@ -1,0 +1,36 @@
+---
+title: Retrieval-Augmented Generation (RAG)
+description: How RAG grounds LLM output in your own content - and why it matters for AEO/GEO visibility.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+
+Retrieval-Augmented Generation (RAG) is a technique that gives an LLM access to specific, relevant documents at the moment it generates a response, instead of relying solely on what it learned during training. It's the mechanism that lets AI systems answer questions about current events, proprietary data, or niche topics they were never (or insufficiently) trained on.
+
+## How it works
+
+1. A user query comes in.
+2. A **retrieval step** searches a document store (often using [vector search](/9-ai-intelligent-marketing/information-retrieval/)) for the passages most semantically relevant to the query.
+3. Those passages are inserted into the LLM's context window alongside the original query.
+4. The model generates a response **grounded in the retrieved text**, ideally citing it directly, rather than generating purely from its trained parameters.
+
+## Why it matters for marketers specifically
+
+Every major AI search and chat product (Perplexity, ChatGPT with browsing, Google's AI Overviews) uses some form of RAG to ground its answers in live web content. This is the direct mechanical link between classic SEO and [Generative Engine Optimization (GEO)](/10-search-intelligence/geo/): if your content is what gets retrieved and cited during that process, you show up inside the AI-generated answer. If it isn't retrievable - poorly structured, not crawlable, ambiguous entities - you don't, no matter how good the content is.
+
+## What makes content retrieval-friendly
+
+- **Clear, self-contained passages** - a paragraph that makes sense pulled out of context, rather than depending on surrounding prose.
+- **Explicit entity references** - naming things directly rather than relying on pronouns and implied context.
+- **Structured data** ([Structured Data](/8-seo-search-discovery/structured-data/)) that disambiguates facts for both retrieval and citation.
+
+<Callout type="info">
+RAG doesn't eliminate hallucination - it reduces it by grounding generation in real text, but a model can still misread or misattribute retrieved content. Retrieval quality caps generation quality.
+</Callout>
+
+## Related
+
+- [Information Retrieval](/9-ai-intelligent-marketing/information-retrieval/)
+- [Generative Engine Optimization (GEO)](/10-search-intelligence/geo/)
+- [Knowledge Graphs](/8-seo-search-discovery/knowledge-graphs/)

@@ -1,0 +1,17 @@
+{
+  "title": "SEO & Search Discovery",
+  "icon": "Search",
+  "pages": [
+    "index",
+    "ecommerce-seo",
+    "entity-seo",
+    "international-seo",
+    "knowledge-graphs",
+    "local-seo",
+    "programmatic-seo",
+    "semantic-seo",
+    "seo-fundamentals",
+    "structured-data",
+    "technical-seo"
+  ]
+}

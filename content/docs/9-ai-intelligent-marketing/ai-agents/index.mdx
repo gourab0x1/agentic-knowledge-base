@@ -1,0 +1,40 @@
+---
+title: AI Agents
+description: How autonomous agents plan, use tools, and complete multi-step marketing tasks.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+
+An AI agent is an LLM-driven system that can plan a sequence of steps, take actions through tools (search the web, call an API, edit a file), observe the results, and decide what to do next - as opposed to a single prompt-and-response interaction.
+
+## The core loop
+
+Most agent architectures share the same basic loop:
+
+1. **Observe** - take in the current state (a task, a tool result, new information).
+2. **Reason** - decide what action would move the task forward, using the LLM's reasoning ability.
+3. **Act** - call a tool, write output, or ask for clarification.
+4. **Repeat** - feed the result of that action back in as new context, and continue until the task is complete.
+
+This loop is what separates an agent from a chatbot: a chatbot responds once per message, while an agent can take many actions autonomously toward a goal before returning control to the user.
+
+## Tools
+
+Agents extend an LLM's capability beyond generating text by giving it access to **tools** - functions it can call, such as web search, a CRM API, or a code execution environment. The model decides *when* and *which* tool to call based on the task; the tool itself performs the actual action and returns a result the model can reason about.
+
+## Where agents fit in marketing
+
+- Research agents that pull competitive data, then synthesize a brief.
+- Content agents that draft, self-critique, and revise output against a style guide.
+- Operations agents that execute multi-step campaign setup across connected tools (see [AI Automation](/9-ai-intelligent-marketing/ai-automation/)).
+
+<Callout type="warn">
+Agent reliability drops as task length and tool-chain complexity increase - errors in early steps compound. Production agent systems need explicit checkpoints, validation, and human review at meaningful points, not just at the final output.
+</Callout>
+
+## Related
+
+- [Agentic Workflows](/9-ai-intelligent-marketing/agentic-workflows/)
+- [AI Automation](/9-ai-intelligent-marketing/ai-automation/)
+- [Prompt Engineering](/9-ai-intelligent-marketing/prompt-engineering/)

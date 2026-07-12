@@ -1,0 +1,32 @@
+---
+title: E-commerce SEO
+description: Faceted navigation, product schema, and category-page strategy for online stores.
+---
+
+
+E-commerce SEO applies general SEO principles to the specific structural challenges of online stores: large product catalogs, faceted filtering, and frequently changing inventory.
+
+## The faceted navigation problem
+
+Filters (size, color, price range) let shoppers narrow a category page, but each filter combination can generate a unique, crawlable URL. Left unmanaged, this produces thousands of near-duplicate pages that dilute crawl budget and create duplicate-content issues - the single most common technical problem in e-commerce SEO.
+
+**Standard mitigations:**
+- Canonical tags pointing filtered URLs back to the base category page.
+- `robots.txt` or `noindex` rules for low-value parameter combinations.
+- Selectively allowing indexation only for high-search-volume filter combinations (e.g., "red running shoes" if that has real search demand).
+
+## Category and product page structure
+
+- **Category pages** should carry unique descriptive content, not just a product grid - they're what typically ranks for broad category terms.
+- **Product pages** need unique descriptions; manufacturer copy duplicated across competing retailers rarely ranks.
+- **Product schema** (price, availability, reviews) enables rich results directly in search - see [Structured Data](/8-seo-search-discovery/structured-data/).
+
+## Inventory churn
+
+Discontinued products should typically 301-redirect to the closest matching live category or product, rather than 404ing - preserving any accumulated link equity and avoiding a broken user experience from external links or bookmarks.
+
+## Related
+
+- [Technical SEO](/8-seo-search-discovery/technical-seo/)
+- [Structured Data](/8-seo-search-discovery/structured-data/)
+- [Programmatic SEO](/8-seo-search-discovery/programmatic-seo/)

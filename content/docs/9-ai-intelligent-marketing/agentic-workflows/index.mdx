@@ -1,0 +1,32 @@
+---
+title: Agentic Workflows
+description: Designing multi-step, multi-agent workflows for research, content, and campaign operations.
+---
+
+
+An agentic workflow chains multiple AI agent steps - sometimes multiple distinct agents, each specialized for a subtask - into a structured process that produces a reliable, repeatable output, rather than relying on one large, unstructured agent run.
+
+## Single agent vs. multi-agent design
+
+- **Single agent, many tools** - one agent with access to several tools (search, a CRM, a CMS), making its own decisions about sequencing. Simpler to build and debug; better for exploratory or loosely defined tasks.
+- **Multi-agent, specialized roles** - separate agents for research, drafting, and review, each with a narrower scope and its own prompt/tooling. More complex to orchestrate, but produces more consistent output for well-defined, repeated processes, because each agent's context stays focused.
+
+## A representative content workflow
+
+1. **Research agent** gathers source material and competitive context for a topic.
+2. **Outline agent** structures the research into a brief against a defined template.
+3. **Draft agent** writes the full piece from the brief.
+4. **Review agent** checks the draft against style, factual, and SEO criteria, flagging issues rather than auto-publishing.
+5. **Human review** - the step this library's own [content generation workflow](/17-resources-reference/playbooks/) insists on before anything ships, regardless of how good the automated steps get.
+
+## Design principles
+
+- **Narrow scope per step.** An agent asked to do one well-defined thing is far more reliable than one asked to do everything at once.
+- **Structured handoffs.** Each step should pass a clearly defined, ideally structured (not free-text) output to the next.
+- **Explicit failure paths.** Define what happens when a step produces low-confidence or invalid output - don't let errors propagate silently through the chain.
+
+## Related
+
+- [AI Agents](/9-ai-intelligent-marketing/ai-agents/)
+- [AI Automation](/9-ai-intelligent-marketing/ai-automation/)
+- [Content Operations](/6-content-creative/content-operations/)

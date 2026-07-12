@@ -1,0 +1,34 @@
+---
+title: Answer Engine Optimization (AEO)
+description: Structuring content to be extracted as a direct answer by AI assistants and featured snippets.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+
+Answer Engine Optimization (AEO) is the practice of structuring content so that search engines and AI assistants can extract a direct, standalone answer from it - for a featured snippet, a voice assistant response, or a single-turn answer inside a chat interface.
+
+## How AEO differs from traditional SEO
+
+Traditional SEO optimizes a page to rank in a list of results a user then clicks through. AEO optimizes a specific passage to **become the answer itself**, often without a click at all. The unit of optimization shifts from "the page" to "the extractable passage."
+
+## Structural patterns that get extracted
+
+- **Direct question-answer framing** - stating the question explicitly as a heading, then answering it in the first sentence that follows, before adding elaboration.
+- **Concise, self-contained answers** - a 1–3 sentence answer that makes sense without needing the rest of the page for context, mirroring how [RAG](/9-ai-intelligent-marketing/rag/) retrieval pulls isolated passages.
+- **Lists and tables for comparative or sequential answers** - structured formats extract more cleanly than dense prose.
+- **FAQ schema** ([Structured Data](/8-seo-search-discovery/structured-data/)) - explicitly marks question/answer pairs for extraction.
+
+<Callout type="info" title="Tip">
+A useful test: copy a single paragraph out of your page, with no surrounding context. Does it still fully answer the question it addresses? If not, it's unlikely to be cleanly extracted by an answer engine.
+</Callout>
+
+## Where AEO stops and GEO starts
+
+AEO is about being extracted as *a* direct answer, typically for narrow, factual queries. [Generative Engine Optimization (GEO)](/10-search-intelligence/geo/) is broader - earning citation and recommendation inside longer, synthesized AI responses that draw on multiple sources rather than extracting one passage verbatim.
+
+## Related
+
+- [Generative Engine Optimization (GEO)](/10-search-intelligence/geo/)
+- [Structured Data](/8-seo-search-discovery/structured-data/)
+- [Retrieval-Augmented Generation (RAG)](/9-ai-intelligent-marketing/rag/)

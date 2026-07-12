@@ -1,0 +1,15 @@
+{
+  "title": "AI & Intelligent Marketing",
+  "icon": "Bot",
+  "pages": [
+    "index",
+    "agentic-workflows",
+    "ai-agents",
+    "ai-automation",
+    "ai-fundamentals",
+    "information-retrieval",
+    "llms",
+    "prompt-engineering",
+    "rag"
+  ]
+}
