@@ -33,5 +33,5 @@ export async function getLLMText(page: (typeof source)['$inferPage']) {
 
   return `# ${page.data.title} (${page.url})
 
-${processed}`;
+${processed}`.replaceAll('(/docs', '(/resources/docs');
 }
