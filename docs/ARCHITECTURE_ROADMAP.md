@@ -1,14 +1,13 @@
 # Architecture Roadmap
 
-This is the permanent, long-term evolution plan for the Kynetiq Labs content
-platform. It is not a sprint backlog and not a task list for one person's
-next session - it is the record of what the architecture is, why it's built
-that way, and what's intentionally postponed.
+This is the permanent, living engineering document for the Kynetiq Labs
+content platform. It explains where the platform started, what has already
+been achieved, what is currently being worked on, what comes next, what is
+intentionally deferred, and what the long-term vision is.
 
-**This file should be updated whenever architecture changes, not reconstructed
-from conversation history.** If a decision was made, a tradeoff was accepted,
-or a gap was found, it belongs here, permanently, not in a chat transcript
-that will eventually scroll out of context.
+**This file should be updated whenever the architecture changes, not
+reconstructed from conversation history.** If a decision was made, a
+tradeoff was accepted, or a gap was found, it belongs here, permanently.
 
 Scope note: this document tracks *architecture and platform capability*, not
 content-authoring progress. What's actually written inside the Docs pillars
@@ -17,7 +16,33 @@ is tracked separately by the taxonomy table in
 
 ---
 
-# Completed Foundation
+# Vision
+
+This repository is intended to become the permanent knowledge platform
+behind Kynetiq Labs - not a documentation site with a shelf life, but the
+long-term system of record for how the company thinks about marketing, AI,
+and search, and eventually the substrate for AI-first knowledge products
+built on top of that content.
+
+The architecture is deliberately built to outlive any single content type.
+Docs and Essays are the first two things the platform serves; they are not
+what the platform *is*. Every design decision in Platform Foundation v1 -
+the `ContentProvider` contract, the registry, the adapter boundary - exists
+so that Blogs, a CMS, a database, or a future AI-native content system can
+be added later without another redesign. The goal is a platform that
+survives for years on evolutionary changes, not architectural rewrites.
+
+---
+
+# Completed Milestones
+
+The items below are not "finished forever." They are completed milestones
+in the platform's ongoing evolution - each one shipped, verified, and now
+load-bearing for everything built on top of it. Revisiting a completed
+milestone is fine when a real requirement demands it; nothing here is
+sacred, but nothing here is temporary either.
+
+## Platform Foundation v1
 
 ### Cloudflare reverse proxy
 - **Goal:** Serve the documentation app transparently under
@@ -78,9 +103,9 @@ is tracked separately by the taxonomy table in
 - **Dependencies:** None.
 - **Known open follow-up:** a separate class of link issue remains -
   forward references from finished pillars into pillars/subtopics that don't
-  exist yet (92 links found in the earlier audit). Tracked under **Pillar
-  relationships** in Knowledge Architecture below, not here, since fixing it
-  is a content/taxonomy decision, not a code bug.
+  exist yet (92 links found in a later audit). Tracked under **Internal
+  linking** in Current Focus below, since fixing it is a content/taxonomy
+  decision, not a code bug.
 
 ### ContentProvider / ContentEntry interface
 - **Goal:** One small, permanent, backend-agnostic contract every content
@@ -112,15 +137,16 @@ is tracked separately by the taxonomy table in
   Fumadocs `loader()` Source, unchanged), `essays.adapter.ts` (wraps the
   existing flat `defineCollections` array, **no migration required**).
 - **Dependencies:** ContentProvider interface.
-- **Known asymmetry (see design review):** `docs.adapter.ts` goes through
+- **Known asymmetry (accepted tradeoff):** `docs.adapter.ts` goes through
   Fumadocs' stable, documented `loader()`/Source API; `essays.adapter.ts`
   reaches directly into fumadocs-mdx's generated collection output, since
   essays were deliberately never migrated to `defineDocs`. This means
   essays.adapter.ts is more exposed to a Fumadocs-internal shape change than
-  docs.adapter.ts is - an accepted tradeoff, not an oversight, but worth
-  monitoring if fumadocs-mdx ever changes its collection entry shape.
+  docs.adapter.ts is - a deliberate, accepted tradeoff (see Architecture
+  Principles), not an oversight, but worth monitoring if fumadocs-mdx ever
+  changes its collection entry shape.
 
-### Unified search
+### Unified Search
 - **Goal:** Search results include every registered provider, not just docs.
 - **Current status:** ✅ Complete and verified live - essays now appear in
   search results for the first time ever. Rewritten against
@@ -147,14 +173,11 @@ is tracked separately by the taxonomy table in
   canonical/absolute URL generation, multi-domain, CDN, staging later).
 - **Current status:** ✅ Complete for today's actual need (`toPublicPath`,
   `rewriteInternalLinks`). `toAbsoluteUrl`/`toCanonicalUrl` deliberately not
-  yet implemented - no consumer exists for them yet (see Near-term
-  Improvements: sitemap.xml, canonical URLs). The design review's finding
-  that `docs.adapter.ts` and `source.ts` passed the literal `'/docs'`
-  instead of the canonical `docsRoute` constant has since been fixed - see
-  **URL routing constant consolidation** below.
+  yet implemented - no consumer exists for them yet (see Next Milestones:
+  sitemap.xml, canonical URLs).
 - **Dependencies:** None.
 
-### Essays integrated into search and llms
+### Essays integrated into platform
 - **Goal:** Essays should be discoverable through the same search box and
   machine-readable feeds users already have for docs.
 - **Current status:** ✅ Complete, verified live, with zero migration of the
@@ -165,46 +188,31 @@ is tracked separately by the taxonomy table in
 - **Goal:** Adding a new content type should require exactly two things -
   write an adapter, add one line to the registry - with zero changes to
   search, llms.txt, or llms-full.txt.
-- **Current status:** ✅ Complete and validated by direct design review -
+- **Current status:** ✅ Complete and validated by a direct design review -
   the core boundary (only the docs adapter and `source.ts` may import
-  Fumadocs) holds everywhere it was checked, with one confirmed exception
-  (see Near-term Improvements).
+  Fumadocs) holds everywhere it was checked, with one documented exception
+  (see Architecture Principles).
 - **Dependencies:** Everything above.
 
-### URL routing constant consolidation
-- **Goal:** Every call site that rewrites internal links uses the same
-  canonical `docsRoute` constant - never a hand-typed `'/docs'` literal.
-- **Why it exists:** Found in the post-implementation design review:
-  `docs.adapter.ts` and `source.ts` both passed the literal string `'/docs'`
-  into `rewriteInternalLinks` instead of importing `docsRoute` from
-  `shared.ts` - a small but real duplication of the exact routing constant
-  the URL resolver module exists to centralize.
-- **Priority:** Low - cosmetic, but compounds silently if left.
-- **Current status:** ✅ Complete - both call sites now import and pass
-  `docsRoute`; verified with a clean `tsc --noEmit` and production build.
-- **Dependencies:** None.
-
-### Consistent link rewriting across providers
-- **Goal:** Every `ContentProvider` that emits markdown runs it through
-  `rewriteInternalLinks` before returning it, so `ContentEntry.content` is
-  always public-URL-safe regardless of which provider produced it.
-- **Why it exists:** Found in the design review: `docs.adapter.ts` rewrote
-  internal links, but `essays.adapter.ts` didn't - invisible only because
-  the one published essay happens to contain no internal links yet. The
-  first essay that links to a doc page would have silently reproduced the
-  same missing-prefix bug the 232-link fix already solved once.
-- **Priority:** Medium - latent until content changes, then immediate.
-- **Current status:** ✅ Complete - `essays.adapter.ts` now calls
-  `rewriteInternalLinks(content, docsRoute)`, identical in shape to the docs
-  adapter. Verified live: no internal links exist in the current essay to
-  rewrite, so output is unchanged today; the fix is proven by type-check and
-  build, not by a visible diff. As a related cleanup, the three `as string`
-  casts on `entry.title`/`description`/`date` in the same file were removed
-  - the underlying Zod schema (`z.object({ title, description, date })` in
-  `source.config.ts`) already flows through fumadocs-mdx's generated types
-  correctly, so the casts were unnecessary and are confirmed safe to drop by
-  a clean `tsc --noEmit`.
-- **Dependencies:** URL resolver.
+### URL rewriting cleanup
+- **Goal:** Every internal-link rewrite in the platform goes through the
+  same canonical `docsRoute` constant and the same `rewriteInternalLinks`
+  utility, with no duplicated string literals and no unnecessary type casts
+  standing between a provider and its content.
+- **Why it exists:** A post-implementation design review found three
+  related gaps: `docs.adapter.ts` and `source.ts` hardcoded the literal
+  `'/docs'` instead of importing `docsRoute`; `essays.adapter.ts` never
+  called `rewriteInternalLinks` at all (latent, since the one published
+  essay has no internal links yet); and the same file carried three
+  unnecessary `as string` casts left over from an older pattern, despite the
+  Zod schema in `source.config.ts` already typing those fields correctly.
+- **Priority:** Low individually, but exactly the kind of small drift that
+  compounds silently across years - fixed as one pass rather than three.
+- **Current status:** ✅ Complete. All three gaps closed, verified with a
+  clean `tsc --noEmit` and production build, and confirmed live: both
+  Documentation and Essays sections render correctly in search, llms.txt,
+  and llms-full.txt.
+- **Dependencies:** URL resolver, ContentProvider architecture.
 
 ### Provider failure isolation
 - **Goal:** One failing provider must not take down search, llms.txt, or
@@ -223,9 +231,23 @@ is tracked separately by the taxonomy table in
   Documentation and Essays sections still render correctly in all three
   routes after the change. No shared helper was introduced - each of the
   three call sites implements the same small settle/log/flatten pattern
-  independently, matching the existing decision to leave llms.txt and
-  llms-full.txt's outer shell duplicated rather than abstracted.
+  independently, matching the decision to leave llms.txt and llms-full.txt's
+  outer shell duplicated rather than abstracted (see Architecture Principles).
 - **Dependencies:** Registry.
+
+### Architecture documentation
+- **Goal:** Capture the platform's architecture, history, and forward plan
+  in a single, permanent, living document instead of conversation history.
+- **Why it exists:** The ContentProvider redesign was significant enough,
+  and this repository important enough, that its rationale, tradeoffs, and
+  open questions needed a durable home a future session could read cold.
+- **Priority:** High for a platform meant to survive for years.
+- **Current status:** ✅ Complete and actively maintained. This document,
+  `docs/ARCHITECTURE_ROADMAP.md`, was created after a dedicated design
+  review of the ContentProvider implementation against its agreed
+  architecture, and is updated whenever the architecture changes rather
+  than left to drift.
+- **Dependencies:** None.
 
 ### Content-generation skills
 - **Goal:** Make ongoing content production repeatable and self-tracking
@@ -239,34 +261,81 @@ is tracked separately by the taxonomy table in
 
 ---
 
-# Near-term Improvements
+# Current Focus
 
-### Fix `proxy.ts` markdown negotiation under basePath
-- **Goal:** Make `.md`-suffix and markdown-content-negotiated requests
-  (e.g. `technical-seo.md`) resolve correctly.
-- **Why it exists:** Confirmed broken - the underlying route it rewrites to
-  works perfectly (200, correct content) when hit directly, so the bug is
-  isolated specifically to `proxy.ts`'s pathname-matching under `basePath`.
-  Not caused by, or related to, the ContentProvider redesign.
-- **Priority:** Medium - degrades an AI-agent/markdown-consumption feature,
-  doesn't affect human-facing pages.
-- **Current status:** Diagnosed, not fixed.
-- **Dependencies:** None technical; needs focused debugging of
-  `fumadocs-core/negotiation`'s `rewritePath` interaction with Next's
-  basePath-stripped `request.nextUrl.pathname`.
+Platform Foundation v1 is stable (see Architecture Freeze below). The
+primary focus of development now shifts from platform mechanics to the
+knowledge layer sitting on top of it - the decisions about how content is
+organized, named, linked, and described, which no amount of registry or
+adapter engineering can substitute for.
 
-### Decide the search-engine-library import exception
-- **Goal:** Resolve whether `fumadocs-core/search/server` importing directly
-  inside `api/search/route.ts` is an accepted exception to "no file outside
-  the docs adapter may import Fumadocs," or whether it should be wrapped
-  behind a thin, neutral `search-engine.ts`.
-- **Why it exists:** Found in design review - a literal (if arguably
-  defensible in spirit) breach of the stated import boundary, since it's
-  being used purely as generic search infrastructure, never to reach Docs
-  content directly.
-- **Priority:** Low - a documentation/rule-clarity decision more than a bug.
-- **Current status:** Flagged, undecided.
-- **Dependencies:** None.
+## Knowledge Architecture
+
+### Taxonomy
+A prior audit against the full target subject list found genuine gaps in
+the 17-pillar taxonomy: Performance Marketing/Paid Media, Learning Paths,
+Certifications, CMS (as a topic, distinct from a CMS content provider),
+Context Engineering, and Embeddings/Vector Search/Internal Linking as named
+topics, and APIs. None currently have a dedicated home. Resolving this
+blocks confidently expanding several pillars further.
+
+### URL philosophy
+Today's URL convention is implicit and inconsistent across providers: Docs
+URLs come from Fumadocs' folder structure; Essays URLs are hand-built as
+`/essays/${slug}`. Future providers have no written standard to follow. The
+URL resolver is ready to encode whatever convention gets decided - it just
+doesn't know one yet.
+
+### Metadata model
+`ContentEntry.metadata` was deliberately left untyped for flexibility.
+Today only `essays.adapter.ts` populates it (`publishedAt`), with no
+written standard for what a second provider should call the same concept.
+Worth resolving before a third and fourth provider each invent their own
+key names independently.
+
+### Entity relationships
+No formal model exists yet for how named entities - frameworks, tools,
+companies, concepts - relate to the content that mentions them. This is a
+prerequisite for the Entity graph capability under Future Platform
+Evolution.
+
+### Tagging strategy
+`ContentEntry.tags` exists in the shipped interface and is already read by
+the search index's `keywords` field - but no adapter currently populates
+it. It's live in the type system and completely unused in practice. Low
+effort, meaningful search improvement, once a tagging taxonomy is written
+down.
+
+### Internal linking
+Two real bugs have already come from this being purely convention-based
+rather than enforced: the 232-link fix (absolute-style links authored as
+`/pillar/topic/` rather than the `./`/`../`-relative form Fumadocs'
+`resolveHref` actually resolves) and a second class of 92 forward-reference
+links found in a later content audit - about 85 are placeholder pillars'
+own "coming soon" cards (arguably fine as a roadmap preview), but 7 are
+genuine bugs from already-published pillars (8, 9, 10) into pillars that
+don't exist yet. The rule that every absolute-style link must start with
+`/docs/` is currently enforced only by prose in the `kynetiq-docs` skill
+file, not by anything mechanical.
+
+### Content hierarchy
+The pillar → topic → subtopic nesting is real and working, but which
+pillars are allowed to reference which others has never been decided
+explicitly - today it's ad hoc. Content lifecycle states (draft, published,
+archived, deprecated) were named as illustrative `metadata` fields when the
+field was designed, but no provider populates them and no consumer respects
+them yet.
+
+### Publishing workflow
+Partially implemented today via the `kynetiq-docs` skill - a frozen
+taxonomy, one-pillar-per-run batching, a fixed article template. The
+original brief's full pipeline (a human review step, a dedicated
+internal-linking pass, a dedicated SEO pass) isn't formalized anywhere
+beyond that skill's prose instructions.
+
+---
+
+# Next Milestones
 
 ### sitemap.xml
 - **Goal:** Generate a standards-compliant sitemap covering every registered
@@ -355,11 +424,11 @@ is tracked separately by the taxonomy table in
 
 ---
 
-# Platform Evolution
+# Future Platform Evolution
 
-Architectural capabilities that are real, valuable, and intentionally not
-being built yet. Every item here consumes `ContentEntry` exclusively - none
-of them should ever need to know which provider an entry came from.
+Architectural capabilities that are real, valuable, and intentionally
+postponed. Every item here consumes `ContentEntry` exclusively - none of
+them should ever need to know which provider an entry came from.
 
 ### ContentGraph
 - **Goal:** A structural graph connecting `ContentEntry` records to each
@@ -407,7 +476,7 @@ of them should ever need to know which provider an entry came from.
 - **Goal:** "What to read next" personalized beyond simple breadcrumb-sibling logic.
 - **Priority:** Low.
 - **Current status:** Not started.
-- **Dependencies:** Embeddings, usage analytics (GA4, listed above).
+- **Dependencies:** Embeddings, usage analytics (GA4, see Next Milestones).
 
 ### Semantic search
 - **Goal:** Search that matches on meaning, not just keyword/tokenizer overlap.
@@ -446,8 +515,8 @@ of them should ever need to know which provider an entry came from.
   the content taxonomy audit: "Learning Paths" was explicitly named in the
   original project brief as a target content type and never made it into
   pillar 17's actual sub-topic list. That's a taxonomy/content gap (see
-  Knowledge Architecture); this entry is about the platform machinery to
-  actually render and track a learning path once one exists.
+  Current Focus); this entry is about the platform machinery to actually
+  render and track a learning path once one exists.
 - **Priority:** Low.
 - **Current status:** Not started.
 - **Dependencies:** Registry; a taxonomy decision on how a "path" references
@@ -485,11 +554,15 @@ of them should ever need to know which provider an entry came from.
 
 # Future Content Providers
 
-The adapter pattern and registry are already built and validated - adding
-any provider below is, architecturally, "write an adapter, add one line to
-`registry.ts`." What actually gates each one is a content/product decision
-(should this exist, what's its taxonomy), not a technical blocker, except
-where noted.
+The adapter pattern and registry are already built and validated. Adding
+any provider below should require only:
+
+1. Creating an adapter
+2. Registering it in `registry.ts`
+
+No changes to search, llms.txt, or llms-full.txt. What actually gates each
+one is a content/product decision (should this exist, what's its taxonomy),
+not a technical blocker, except where noted.
 
 ### Blogs
 - **Goal:** Opinionated, timely, shorter-form posts - distinct from Essays'
@@ -535,6 +608,23 @@ where noted.
 - **Current status:** Not started (same taxonomy-vs-provider decision as Templates).
 - **Dependencies:** Adapter pattern (✅ ready).
 
+### Playbooks
+- **Goal:** Step-by-step, operational how-to guides - distinct from
+  Templates (fill-in documents) and Frameworks (conceptual models) in being
+  sequential/procedural.
+- **Why it exists / naming conflict flagged:** Same pattern as Frameworks
+  below - "Playbooks" is already a planned sub-topic under Resources &
+  Reference (pillar 17), and already referenced as a forward-link target
+  from two other pillars in the broken-link audit
+  (`9-ai-intelligent-marketing/agentic-workflows` and
+  `8-seo-search-discovery/programmatic-seo` both point to
+  `17-resources-reference/playbooks`). Before building this as a separate
+  provider, decide whether it stays a Docs sub-topic or graduates to its
+  own content type.
+- **Priority:** Low until the naming/taxonomy question is resolved.
+- **Current status:** Not started - blocked on a decision, not on architecture.
+- **Dependencies:** Same Knowledge Architecture / Taxonomy decision as Frameworks.
+
 ### Frameworks
 - **Goal:** A canonical, reusable reference for named strategic frameworks.
 - **Why it exists / naming conflict flagged:** This name is already in use
@@ -546,7 +636,7 @@ where noted.
   existing taxonomy entries into one).
 - **Priority:** Low until the naming/taxonomy question is resolved.
 - **Current status:** Not started - blocked on a decision, not on architecture.
-- **Dependencies:** A Knowledge Architecture decision (see Taxonomy below).
+- **Dependencies:** A Knowledge Architecture decision (see Taxonomy above).
 
 ### Resources
 - **Goal:** General free-resource hub.
@@ -568,7 +658,7 @@ where noted.
 - **Priority:** Low.
 - **Current status:** Not started.
 - **Dependencies:** Adapter pattern (✅ ready); pairs naturally with RSS
-  (Near-term Improvements) once it exists.
+  (Next Milestones) once it exists.
 
 ### CMS provider
 - **Goal:** A `ContentProvider` backed by a real headless CMS rather than
@@ -579,7 +669,7 @@ where noted.
 - **Priority:** Low today - no CMS has been chosen yet.
 - **Current status:** Not started.
 - **Dependencies:** A CMS vendor decision. Provider failure isolation (see
-  Completed Foundation) is already in place, so this - the first provider
+  Completed Milestones) is already in place, so this - the first provider
   that can genuinely fail at request time - is no longer blocked on it.
 
 ### Database provider
@@ -594,116 +684,102 @@ where noted.
 - **Priority:** Low.
 - **Current status:** Not started.
 - **Dependencies:** Same as above, plus likely caching/rate-limit handling
-  the current architecture doesn't have yet (see design review's caching
-  findings).
+  the current architecture doesn't have yet - deliberately not built ahead
+  of need (see Architecture Principles).
 
 ---
 
-# Knowledge Architecture
+# Technical Debt
 
-Reserved section - the deeper information-architecture decisions that sit
-above individual providers and features. Less "build this" than "decide
-this, then build accordingly."
+### Fix `proxy.ts` markdown content negotiation under basePath
 
-### Taxonomy
-- **Goal:** A complete, coherent map of every knowledge domain this
-  platform will ever cover.
-- **Current status:** Partially audited, not resolved. A prior review
-  against the full target subject list found genuine gaps: Performance
-  Marketing/Paid Media, Learning Paths, Certifications, CMS (as a topic),
-  Context Engineering, Embeddings/Vector Search/Internal Linking as named
-  topics, and APIs - none currently have a dedicated home in the 17-pillar
-  taxonomy.
-- **Priority:** High - blocks confidently expanding several pillars further.
-- **Dependencies:** A decision on where each gap slots in (existing pillar
-  vs. new pillar vs. accepted omission).
+**Status:** Deferred
 
-### URL conventions
-- **Goal:** A single, written convention for how every provider's `url`
-  field should be shaped (slugs, nesting depth, trailing slashes).
-- **Why it exists:** Today's convention is implicit and inconsistent across
-  providers - docs URLs come from Fumadocs' folder structure; essays URLs
-  are hand-built as `/essays/${slug}`. Future providers have no written
-  standard to follow.
-- **Priority:** Medium.
-- **Dependencies:** URL resolver (✅ ready to encode whatever convention is decided).
+**Priority:** Low
 
-### Metadata model
-- **Goal:** A written convention for what goes inside `ContentEntry.metadata`
-  - which keys mean what, across every provider, so a future consumer (RSS,
-  content audits, an entity graph) can rely on `metadata.publishedAt`
-  meaning the same thing everywhere rather than each provider inventing its
-  own key names.
-- **Why it exists:** `metadata` was deliberately left untyped for
-  flexibility; today only `essays.adapter.ts` populates it
-  (`publishedAt`), with no written standard for what a second provider
-  should call the same concept.
-- **Priority:** Medium - worth resolving before a third and fourth provider
-  each invent their own conventions independently.
-- **Dependencies:** None technical.
+**Reason:** The underlying markdown endpoint works correctly - confirmed by
+hitting `/resources/llms.mdx/docs/.../content.md` directly, which returns
+200 with correct content. The issue is isolated to `proxy.ts`'s
+pathname-matching under `basePath` when a request arrives with a `.md`
+suffix (e.g. `/resources/docs/.../technical-seo.md`), not to the content
+negotiation logic itself or to anything introduced by the ContentProvider
+redesign.
 
-### Entity relationships
-- **Goal:** Formal model of how named entities (frameworks, tools, people,
-  companies) relate to the content that mentions them.
-- **Current status:** Not started.
-- **Dependencies:** Taxonomy decisions; feeds the Entity graph platform capability above.
+This does not affect:
+- Docs
+- Search
+- Essays
+- llms.txt
+- Cloudflare proxy
+- SEO
+- Navigation
 
-### Tagging strategy
-- **Goal:** An actual, written tagging taxonomy - what tags exist, when to
-  apply them, how many per entry.
-- **Why it exists:** `ContentEntry.tags` exists in the shipped interface and
-  is read by the search index (`keywords`) today, but **no adapter
-  currently populates it** - it's live in the type system and completely
-  unused in practice.
-- **Priority:** Medium - low effort, meaningfully improves search once populated.
-- **Dependencies:** None technical; needs a taxonomy decision, then a small
-  adapter update per provider.
+**Dependencies:** None technical; needs focused debugging of
+`fumadocs-core/negotiation`'s `rewritePath` interaction with Next's
+basePath-stripped `request.nextUrl.pathname`.
 
-### Cross-linking rules
-- **Goal:** A written, enforceable convention for how content should
-  cross-link (when to link, how many links per section, absolute vs.
-  relative authoring style).
-- **Why it exists:** The `resolveHref` `./`/`../`-only auto-resolution quirk
-  (discovered during this migration) and the requirement that every
-  absolute-style link include `/docs/` explicitly are both non-obvious
-  technical constraints that content authors - human or AI - need to know
-  about every time, and currently only live in skill-file prose rather than
-  being enforced anywhere.
-- **Priority:** Medium-High given this has already caused two rounds of
-  real bugs.
-- **Dependencies:** Internal linking engine (Platform Evolution) would
-  eventually make this self-enforcing rather than convention-based.
+---
 
-### Pillar relationships
-- **Goal:** A resolved, intentional map of which pillars are allowed to
-  reference which others, replacing today's ad hoc forward references.
-- **Why it exists:** The content audit found 92 links pointing at pages that
-  don't exist yet - the large majority are placeholder pillars' own
-  "coming soon" cards (arguably fine as a roadmap preview), but 7 are
-  genuine forward-reference bugs from already-published pillars into
-  not-yet-written ones.
-- **Priority:** High for the 7 genuine bugs; low for the placeholder-card category.
-- **Dependencies:** Taxonomy (needs to be settled before pillar-to-pillar
-  relationships can be finalized).
+# Architecture Principles
 
-### Content lifecycle
-- **Goal:** Formal states for content - draft, published, archived,
-  deprecated - and what each state means for search/llms/sitemap inclusion.
-- **Why it exists:** `metadata.draft`/`featured` were named as illustrative
-  example fields when the metadata field was designed, but no provider
-  populates them and no consumer respects them yet.
-- **Priority:** Medium - becomes necessary the moment content authoring
-  scales beyond one or two people.
-- **Dependencies:** Metadata model (should be decided together).
+These are the permanent engineering principles of the project. New code -
+new providers, new cross-cutting systems, new routes - should be judged
+against these before anything else.
 
-### Publishing workflow
-- **Goal:** A formal pipeline - taxonomy → draft → review → publish →
-  internal-linking pass → SEO pass - matching what the original project
-  brief specified.
-- **Why it exists:** Partially implemented today via the `kynetiq-docs`
-  skill (frozen taxonomy, one-pillar-per-run batching, a fixed article
-  template), but the brief's full workflow (human review step, a dedicated
-  internal-linking pass, a dedicated SEO pass) isn't formalized anywhere
-  beyond that skill's prose instructions.
-- **Priority:** Medium.
-- **Dependencies:** Content lifecycle, Cross-linking rules.
+- **Cross-cutting systems consume the ContentProvider registry.** Search,
+  llms.txt, and llms-full.txt all read only from `registry`; none of them
+  know Docs or Essays exist as concrete concepts.
+- **Fumadocs remains an implementation detail.** Only `docs.adapter.ts` and
+  `source.ts` may import Fumadocs directly. *Documented exception:* the
+  search route imports `fumadocs-core/search/server` directly - accepted as
+  generic search infrastructure, not content coupling, since it never
+  reaches Docs content directly.
+- **Rendering stays independent from platform services.** Docs and essay
+  page components render through `source.ts`/`essays-source.ts` directly;
+  they don't go through the registry, because rendering has different needs
+  (full page tree, TOC, navigation) than cross-cutting aggregation does.
+- **Adapters isolate provider implementations.** Each adapter is the only
+  file that knows how its backend actually stores or shapes content.
+  *Documented exception:* `essays.adapter.ts` reads fumadocs-mdx's generated
+  collection output directly rather than through a stable, documented
+  Source API - an accepted tradeoff since essays were deliberately not
+  migrated to `defineDocs`.
+- **Composition over inheritance.** The registry is a flat array of
+  provider objects, not a class hierarchy - there is no `BaseProvider` to
+  extend and no abstract lifecycle to override. A provider is anything that
+  satisfies the `ContentProvider` interface.
+- **Small explicit interfaces.** `ContentEntry` and `ContentProvider` are 8
+  and 5 fields respectively. New provider-specific concerns go in
+  `metadata`, an intentionally untyped escape hatch, rather than growing
+  the core shape.
+- **Avoid unnecessary abstractions.** No repository pattern, no dependency
+  injection, no service locator - explicit non-goals from the original
+  architecture brief. llms.txt and llms-full.txt intentionally keep
+  near-identical code rather than sharing an abstraction neither needs yet.
+  No shared caching layer exists yet either, for the same reason - it gets
+  built when the first dynamic provider actually needs it, not before.
+- **Prefer evolutionary architecture over rewrites.** Essays were integrated
+  without migrating them to `defineDocs`. The registry was introduced
+  without rewriting search or llms.txt's public behavior. Failure isolation
+  was added without touching the registry itself. Each change lands as the
+  smallest correct increment on top of what already works.
+
+---
+
+# Architecture Freeze
+
+**Platform Foundation v1 is now considered stable.**
+
+Future work should focus on:
+- Knowledge architecture
+- Content quality
+- Publishing pipeline
+- SEO / AEO / GEO
+- AI discoverability
+- Growth
+
+Avoid architectural rewrites unless a genuine product requirement cannot be
+implemented cleanly within the current architecture. The registry, the
+adapter boundary, and the `ContentProvider` contract are the foundation
+everything else in this document is built on top of - they are the thing
+future work should build *with*, not work around.
