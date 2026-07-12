@@ -14,7 +14,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kynetiq-fumadocs-prototype.vercel.app'),
+  metadataBase: new URL('https://kynetiq-resources.vercel.app'),
   title: {
     default: 'Kynetiq Labs Knowledge Base',
     template: '%s | Kynetiq Labs',
