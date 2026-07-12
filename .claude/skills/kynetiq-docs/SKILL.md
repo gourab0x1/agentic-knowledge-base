@@ -47,8 +47,11 @@ import { Callout } from 'fumadocs-ui/components/callout';
 ## <Section 1>
 
 <Substantive content. Use bold for key terms, numbered lists for sequences, bullet
-lists for parallel concepts. Link inline to related already-published pages using
-relative paths like [Technical SEO](/8-seo-search-discovery/technical-seo/).>
+lists for parallel concepts. Link inline to related already-published pages, always
+including the /docs prefix, e.g. [Technical SEO](/docs/8-seo-search-discovery/technical-seo/).
+Fumadocs' resolveHref only auto-adds this prefix for ./ and ../ relative links, not for
+absolute-style /pillar/topic/ links - every internal link in this content must include
+/docs explicitly or it silently 404s under the site's basePath.>
 
 ## <Section 2>
 
@@ -79,6 +82,11 @@ Rules, all non-negotiable:
 - **Related links must point only to pages that already exist** (published in an earlier
   run, or elsewhere in this same run). Never link to a pillar/topic that hasn't been
   written yet - it creates a dead link on a live site.
+- **Every internal link, inline or in Related, must start with `/docs/`.** Confirmed via
+  a production bug: Fumadocs' `resolveHref` only auto-resolves `./`/`../`-style relative
+  links; an absolute-style link like `/8-seo-search-discovery/technical-seo/` (missing
+  `/docs`) is returned unchanged and 404s. Always write the full
+  `/docs/<pillar-folder>/<slug>/` path.
 - **Cross-pillar linking is the point.** At least one of the three Related links (and
   ideally one inline link in the body) should point to a DIFFERENT pillar, not just
   siblings in the same one. This is what makes it a knowledge graph instead of 17

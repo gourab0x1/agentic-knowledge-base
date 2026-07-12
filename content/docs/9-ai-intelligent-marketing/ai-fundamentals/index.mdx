@@ -14,23 +14,23 @@ A machine learning model is a function with millions or billions of internal par
 
 ## Where generative AI fits
 
-Generative AI models (like large language models - see [Large Language Models](/9-ai-intelligent-marketing/llms/)) are trained to predict the most plausible continuation of a sequence - text, image, or audio. Applied at scale with enough data and compute, this produces models that can write, summarize, translate, and reason about novel inputs.
+Generative AI models (like large language models - see [Large Language Models](/docs/9-ai-intelligent-marketing/llms/)) are trained to predict the most plausible continuation of a sequence - text, image, or audio. Applied at scale with enough data and compute, this produces models that can write, summarize, translate, and reason about novel inputs.
 
 ## Why this matters for marketing
 
 Every AI marketing application in this library builds on the same core mechanism:
 
 - **Content generation** - predicting plausible text continuations.
-- **Prompt engineering** ([Prompt Engineering](/9-ai-intelligent-marketing/prompt-engineering/)) - shaping the input so the predicted continuation is useful.
-- **RAG** ([Retrieval-Augmented Generation](/9-ai-intelligent-marketing/rag/)) - feeding the model relevant facts at generation time, because it doesn't reliably "know" specific, current information on its own.
-- **Agents** ([AI Agents](/9-ai-intelligent-marketing/ai-agents/)) - using the model's predictions to decide which action to take next, in a loop.
+- **Prompt engineering** ([Prompt Engineering](/docs/9-ai-intelligent-marketing/prompt-engineering/)) - shaping the input so the predicted continuation is useful.
+- **RAG** ([Retrieval-Augmented Generation](/docs/9-ai-intelligent-marketing/rag/)) - feeding the model relevant facts at generation time, because it doesn't reliably "know" specific, current information on its own.
+- **Agents** ([AI Agents](/docs/9-ai-intelligent-marketing/ai-agents/)) - using the model's predictions to decide which action to take next, in a loop.
 
 <Callout type="info">
-"Hallucination" - a model confidently stating something false - isn't a bug in the traditional sense. It's a direct consequence of how these models generate output: plausible-sounding continuations, not verified facts. This is precisely the failure mode that RAG and structured data (see [Structured Data](/8-seo-search-discovery/structured-data/)) exist to reduce.
+"Hallucination" - a model confidently stating something false - isn't a bug in the traditional sense. It's a direct consequence of how these models generate output: plausible-sounding continuations, not verified facts. This is precisely the failure mode that RAG and structured data (see [Structured Data](/docs/8-seo-search-discovery/structured-data/)) exist to reduce.
 </Callout>
 
 ## Related
 
-- [Large Language Models](/9-ai-intelligent-marketing/llms/)
-- [Prompt Engineering](/9-ai-intelligent-marketing/prompt-engineering/)
-- [AI Agents](/9-ai-intelligent-marketing/ai-agents/)
+- [Large Language Models](/docs/9-ai-intelligent-marketing/llms/)
+- [Prompt Engineering](/docs/9-ai-intelligent-marketing/prompt-engineering/)
+- [AI Agents](/docs/9-ai-intelligent-marketing/ai-agents/)

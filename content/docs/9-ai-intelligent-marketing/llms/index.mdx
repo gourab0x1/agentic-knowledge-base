@@ -12,7 +12,7 @@ LLMs don't process text as words or characters - they process **tokens**, sub-wo
 
 ## Context window
 
-The **context window** is the maximum number of tokens a model can consider at once - the prompt, any retrieved documents, conversation history, and the response combined. Once content exceeds the window, the model literally cannot see it. This is the direct constraint that makes [RAG](/9-ai-intelligent-marketing/rag/) necessary for grounding responses in large document sets: instead of feeding an entire knowledge base into the context window, a retrieval step selects only the most relevant fragments.
+The **context window** is the maximum number of tokens a model can consider at once - the prompt, any retrieved documents, conversation history, and the response combined. Once content exceeds the window, the model literally cannot see it. This is the direct constraint that makes [RAG](/docs/9-ai-intelligent-marketing/rag/) necessary for grounding responses in large document sets: instead of feeding an entire knowledge base into the context window, a retrieval step selects only the most relevant fragments.
 
 ## Training vs. inference
 
@@ -25,10 +25,10 @@ This distinction is why an LLM can't "learn" a new fact permanently from a singl
 
 - Knowledge cutoffs mean LLMs need retrieval (RAG) or search-tool access for current information - relevant when evaluating any AI marketing tool's claims about "real-time" data.
 - Longer context windows reduce (but don't eliminate) the need for retrieval, at higher cost per request.
-- Model output is probabilistic, not deterministic - the same prompt can produce different output on different runs, which matters for QA processes in [AI Automation](/9-ai-intelligent-marketing/ai-automation/).
+- Model output is probabilistic, not deterministic - the same prompt can produce different output on different runs, which matters for QA processes in [AI Automation](/docs/9-ai-intelligent-marketing/ai-automation/).
 
 ## Related
 
-- [AI Fundamentals](/9-ai-intelligent-marketing/ai-fundamentals/)
-- [Retrieval-Augmented Generation (RAG)](/9-ai-intelligent-marketing/rag/)
-- [Prompt Engineering](/9-ai-intelligent-marketing/prompt-engineering/)
+- [AI Fundamentals](/docs/9-ai-intelligent-marketing/ai-fundamentals/)
+- [Retrieval-Augmented Generation (RAG)](/docs/9-ai-intelligent-marketing/rag/)
+- [Prompt Engineering](/docs/9-ai-intelligent-marketing/prompt-engineering/)
