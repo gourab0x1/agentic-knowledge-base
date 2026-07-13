@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { isPublished } from '@/lib/publication';
 import { source } from '@/lib/source';
 import { essaysSource } from '@/lib/essays-source';
 import { playbooksSource } from '@/lib/playbooks-source';
@@ -14,10 +15,9 @@ import { glossarySource } from '@/lib/glossary-source';
 
 const SITE_URL = 'https://kynetiq-resources.vercel.app';
 
-// All 12 collections. Not yet filtered by Draft/Not Created status - the
-// underlying page schema strips unknown frontmatter fields (including
-// `status`) before this code ever sees it, so that filter needs the
-// schema extension planned for the noindex item, not this one.
+// All 12 collections, filtered to Published content only via the same
+// isPublished() check that drives noindex (src/lib/publication.ts) - one
+// publication rule, not a second one reimplemented here.
 const ALL_SOURCES = [
   source,
   essaysSource,
@@ -34,7 +34,9 @@ const ALL_SOURCES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ALL_SOURCES.flatMap((src) => src.getPages());
+  const pages = ALL_SOURCES.flatMap((src) => src.getPages()).filter((page) =>
+    isPublished(page.data.status),
+  );
 
   return pages.map((page) => ({
     url: `${SITE_URL}/resources${page.url}`,

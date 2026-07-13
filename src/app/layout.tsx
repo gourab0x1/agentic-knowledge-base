@@ -3,6 +3,7 @@ import './global.css';
 import { Inter, Manrope } from 'next/font/google';
 import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/site-header';
+import { buildSiteJsonLd, toJsonLdScript } from '@/lib/json-ld';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
   },
 };
 
+const siteJsonLd = buildSiteJsonLd();
+
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html
@@ -35,6 +38,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="flex flex-col min-h-screen">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(siteJsonLd) }} />
         <RootProvider search={{ options: { api: '/resources/api/search' } }}>
           <SiteHeader />
           {children}

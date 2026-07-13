@@ -1,6 +1,8 @@
 import { librarySource } from '@/lib/library-source';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
+import { isPublished } from '@/lib/publication';
+import { getCanonicalUrl } from '@/lib/canonical';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -39,5 +41,7 @@ export async function generateMetadata(props: PageProps<'/library/[[...slug]]'>)
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: { canonical: getCanonicalUrl(page.url) },
+    ...(!isPublished(page.data.status) && { robots: { index: false, follow: false } }),
   };
 }
