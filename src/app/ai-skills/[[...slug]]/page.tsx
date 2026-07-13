@@ -1,8 +1,9 @@
 import { aiSkillsSource } from '@/lib/ai-skills-source';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
-import { isPublished } from '@/lib/publication';
+import { isPublished, isCollectionLandingPage } from '@/lib/publication';
 import { getCanonicalUrl } from '@/lib/canonical';
+import { buildCollectionJsonLd, toJsonLdScript } from '@/lib/json-ld';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -13,9 +14,15 @@ export default async function Page(props: PageProps<'/ai-skills/[[...slug]]'>) {
   if (!page) notFound();
 
   const MDX = page.data.body;
+  const jsonLd = isCollectionLandingPage(params.slug)
+    ? buildCollectionJsonLd({ title: page.data.title, description: page.data.description, url: page.url })
+    : null;
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
+      {jsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(jsonLd) }} />
+      )}
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <DocsBody>
@@ -42,6 +49,8 @@ export async function generateMetadata(props: PageProps<'/ai-skills/[[...slug]]'
     title: page.data.title,
     description: page.data.description,
     alternates: { canonical: getCanonicalUrl(page.url) },
-    ...(!isPublished(page.data.status) && { robots: { index: false, follow: false } }),
+    openGraph: { title: page.data.title, description: page.data.description },
+    ...(!isCollectionLandingPage(params.slug) &&
+      !isPublished(page.data.status) && { robots: { index: false, follow: false } }),
   };
 }

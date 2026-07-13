@@ -48,6 +48,30 @@ export function buildArticleJsonLd({ title, description, url, genre, kind }: Art
   };
 }
 
+interface CollectionJsonLdInput {
+  title: string;
+  description?: string;
+  url: string;
+}
+
+/**
+ * For collection landing pages (the root of /docs, /playbooks, etc.) -
+ * these are navigation hubs, not individual articles, so they use
+ * CollectionPage rather than the genre/kind-mapped types in
+ * buildArticleJsonLd.
+ */
+export function buildCollectionJsonLd({ title, description, url }: CollectionJsonLdInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    ...(description && { description }),
+    url: getCanonicalUrl(url),
+    isPartOf: { '@id': websiteId },
+    publisher: { '@id': organizationId },
+  };
+}
+
 /**
  * Organization + WebSite entities, declared once and referenced by @id from
  * every page's article JSON-LD (see buildArticleJsonLd) instead of being

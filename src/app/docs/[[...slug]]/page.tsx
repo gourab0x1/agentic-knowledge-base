@@ -12,9 +12,9 @@ import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { gitConfig } from '@/lib/shared';
-import { isPublished } from '@/lib/publication';
+import { isPublished, isCollectionLandingPage } from '@/lib/publication';
 import { getCanonicalUrl } from '@/lib/canonical';
-import { buildArticleJsonLd, toJsonLdScript } from '@/lib/json-ld';
+import { buildArticleJsonLd, buildCollectionJsonLd, toJsonLdScript } from '@/lib/json-ld';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -23,13 +23,19 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
-  const jsonLd = buildArticleJsonLd({
-    title: page.data.title,
-    description: page.data.description,
-    url: page.url,
-    genre: page.data.genre,
-    kind: page.data.kind,
-  });
+  const jsonLd = isCollectionLandingPage(params.slug)
+    ? buildCollectionJsonLd({
+        title: page.data.title,
+        description: page.data.description,
+        url: page.url,
+      })
+    : buildArticleJsonLd({
+        title: page.data.title,
+        description: page.data.description,
+        url: page.url,
+        genre: page.data.genre,
+        kind: page.data.kind,
+      });
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
@@ -71,6 +77,7 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
     openGraph: {
       images: getPageImage(page).url,
     },
-    ...(!isPublished(page.data.status) && { robots: { index: false, follow: false } }),
+    ...(!isCollectionLandingPage(params.slug) &&
+      !isPublished(page.data.status) && { robots: { index: false, follow: false } }),
   };
 }
