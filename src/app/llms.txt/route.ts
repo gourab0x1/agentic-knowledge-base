@@ -1,5 +1,6 @@
 import { registry } from '@/lib/content/registry';
 import { groupByFirstBreadcrumb } from '@/lib/content/llms-format';
+import { LLMS_INTRO, LLMS_PLATFORM_COVERAGE, LLMS_COLLECTIONS, LLMS_KNOWLEDGE_RELATIONSHIPS } from '@/lib/content/llms-intro';
 
 export const revalidate = false;
 
@@ -16,11 +17,11 @@ export async function GET() {
           const items = entries
             .map((entry) => `- [${entry.title}](${entry.url})${entry.description ? `: ${entry.description}` : ''}`)
             .join('\n');
-          return `## ${group}\n\n${items}`;
+          return `### ${group}\n\n${items}`;
         })
         .join('\n\n');
 
-      return `# ${provider.title}\n\n${body}`;
+      return `## ${provider.title}\n\n${body}`;
     }),
   );
 
@@ -32,5 +33,7 @@ export async function GET() {
     return result.value;
   });
 
-  return new Response(sections.join('\n\n'));
+  return new Response(
+    [LLMS_INTRO, LLMS_PLATFORM_COVERAGE, LLMS_COLLECTIONS, LLMS_KNOWLEDGE_RELATIONSHIPS, ...sections].join('\n\n'),
+  );
 }
