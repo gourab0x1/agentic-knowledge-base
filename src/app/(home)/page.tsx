@@ -32,7 +32,23 @@ import {
 } from 'lucide-react';
 import { LogoMark } from '@/components/logo';
 import { HeroStats } from '@/components/hero-stats';
+import { KnowledgeGraphStats } from '@/components/knowledge-graph-stats';
 import { AgentMarquee } from '@/components/agent-marquee';
+import { ALL_SOURCES } from '@/lib/all-sources';
+import { isPublished } from '@/lib/publication';
+import { siteUrl } from '@/lib/shared';
+
+// Manually bumped whenever the platform gets a meaningful content or
+// architecture update - there's no per-page "last updated" data to derive
+// this from yet (see docs/METADATA_STANDARD.md: no published/updated dates
+// are tracked in frontmatter today).
+const lastUpdated = 'July 14, 2026';
+
+// Editorial figures for the Knowledge Graph card - the broader planned
+// taxonomy scope (concepts and cross-links), not a live-published count
+// like publishedCount below. Update by hand as the taxonomy grows.
+const totalConcepts = 320;
+const totalConnections = 3500;
 
 interface Pillar {
   slug: string;
@@ -212,6 +228,11 @@ const quickstarts = [
 ];
 
 export default function HomePage() {
+  const publishedCount = ALL_SOURCES.flatMap((src) => src.getPages()).filter((page) =>
+    isPublished(page.data.status),
+  ).length;
+  const domainsTotal = pillars.length;
+
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-6xl px-6">
@@ -255,7 +276,12 @@ export default function HomePage() {
               </div>
             </div>
             <div className="kn-hero-visual">
-              <HeroStats />
+              <HeroStats publishedCount={publishedCount} lastUpdated={lastUpdated} />
+              <KnowledgeGraphStats
+                domains={domainsTotal}
+                concepts={totalConcepts}
+                connections={totalConnections}
+              />
               <AgentMarquee />
             </div>
           </div>
@@ -322,9 +348,15 @@ export default function HomePage() {
 
         <footer className="kn-footer">
           <div className="flex items-center gap-2">
-            <LogoMark className="h-4 w-4" />
+            <LogoMark className="h-4 w-4 -translate-y-px" />
             <span>&copy; {new Date().getFullYear()} Kynetiq Labs. All rights reserved.</span>
           </div>
+          <nav className="kn-footer-links">
+            <a href={`${siteUrl}/privacy`}>Privacy</a>
+            <a href={`${siteUrl}/terms`}>Terms</a>
+            <Link href="/sitemap.xml">Sitemap</Link>
+            <Link href="/llms.txt">LLMS</Link>
+          </nav>
         </footer>
       </div>
     </main>

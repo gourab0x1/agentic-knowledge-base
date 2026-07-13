@@ -21,7 +21,7 @@ const platforms: { name: string; icon: (uid: string) => React.ReactNode }[] = [
 export function AgentMarquee() {
   return (
     <div className="kn-agent-panel">
-      <span className="kn-agent-panel-label">Read by 50,000+ sessions monthly, across</span>
+      <span className="kn-agent-panel-label">Designed for the modern search ecosystem</span>
       <div className="kn-agent-marquee">
         <div className="kn-agent-track">
           {platforms.map((p) => (

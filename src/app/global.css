@@ -224,13 +224,14 @@ h4 {
 
 .kn-stats {
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: clamp(1.5rem, 4vw, 2.75rem);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
 }
 
 .kn-stat-number {
+  display: block;
   font-family: var(--font-heading);
-  font-size: 1.85rem;
+  font-size: 1.65rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--color-fd-foreground);
@@ -238,6 +239,7 @@ h4 {
 }
 
 .kn-stat-label {
+  display: block;
   font-size: 0.75rem;
   color: var(--color-fd-muted-foreground);
   margin-top: 0.2rem;
@@ -346,6 +348,10 @@ h4 {
   margin-bottom: 0.15rem;
 }
 
+.kn-stat-panel-label-accent {
+  color: var(--color-fd-primary);
+}
+
 .kn-stat-tile {
   display: flex;
   align-items: center;
@@ -359,11 +365,6 @@ h4 {
   text-decoration: none;
   color: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-a.kn-stat-tile-link:hover {
-  border-color: var(--color-fd-primary);
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
 }
 
 .kn-stat-tile-icon {
@@ -383,6 +384,17 @@ a.kn-stat-tile-link:hover {
   height: 1.1rem;
 }
 
+.kn-stat-tile-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+
 .kn-stat-tile-number {
   display: block;
   font-family: var(--font-heading);
@@ -394,12 +406,12 @@ a.kn-stat-tile-link:hover {
   line-height: 1.3;
 }
 
-.kn-stat-tile-label {
-  display: block;
-  font-size: 0.72rem;
+.kn-stat-tile-unit {
+  font-family: var(--font-sans, inherit);
+  font-size: 0.78rem;
   font-weight: 300;
+  letter-spacing: 0;
   color: var(--color-fd-muted-foreground);
-  line-height: 1.4;
 }
 
 .kn-section-heading {
@@ -524,11 +536,32 @@ a.kn-stat-tile-link:hover {
 }
 
 .kn-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
   border-top: 1px solid var(--color-fd-border);
   padding: 2.5rem 0;
   margin-top: 3rem;
   color: var(--color-fd-muted-foreground);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
+}
+
+.kn-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.kn-footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.kn-footer-links a:hover {
+  color: var(--color-fd-primary);
 }
 
 /* =========================================================
