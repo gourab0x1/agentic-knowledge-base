@@ -29,12 +29,14 @@ export function CollectionSwitcher({ options }: { options: CollectionOption[] })
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 border bg-fd-secondary/50 text-start text-fd-secondary-foreground transition-colors hover:bg-fd-accent data-open:bg-fd-accent data-open:text-fd-accent-foreground"
+        className="flex min-w-0 max-w-full items-center gap-2 rounded-lg px-2.5 py-1.5 border bg-fd-secondary/50 text-start text-fd-secondary-foreground transition-colors hover:bg-fd-accent data-open:bg-fd-accent data-open:text-fd-accent-foreground"
       >
         <span className="size-4 shrink-0 text-fd-muted-foreground [&_svg]:size-4">
           {selected?.icon}
         </span>
-        <span className="text-sm font-medium">{selected?.title ?? 'Browse'}</span>
+        <span className="min-w-0 flex-1 truncate whitespace-nowrap text-sm font-medium">
+          {selected?.title ?? 'Browse'}
+        </span>
         <ChevronsUpDown className="shrink-0 ms-0.5 size-3.5 text-fd-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent
