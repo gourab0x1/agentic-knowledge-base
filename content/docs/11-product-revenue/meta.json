@@ -2,6 +2,13 @@
   "title": "Product & Revenue",
   "icon": "Package",
   "pages": [
-    "index"
-  ]
+    "index",
+    "product-marketing",
+    "product-led-growth",
+    "saas-marketing",
+    "b2b-marketing",
+    "b2c-marketing",
+    "enterprise-marketing"
+  ],
+  "root": true
 }

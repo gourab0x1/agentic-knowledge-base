@@ -2,6 +2,13 @@
   "title": "Content & Creative",
   "icon": "PenTool",
   "pages": [
-    "index"
-  ]
+    "index",
+    "content-strategy",
+    "content-marketing",
+    "content-operations",
+    "copywriting",
+    "storytelling",
+    "thought-leadership"
+  ],
+  "root": true
 }

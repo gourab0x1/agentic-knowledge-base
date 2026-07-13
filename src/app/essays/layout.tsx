@@ -1,6 +1,11 @@
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { essaysSource } from '@/lib/essays-source';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 
 export default function Layout({ children }: LayoutProps<'/essays'>) {
-  return <HomeLayout {...baseOptions()}>{children}</HomeLayout>;
+  return (
+    <DocsLayout tree={essaysSource.getPageTree()} {...baseOptions()}>
+      {children}
+    </DocsLayout>
+  );
 }

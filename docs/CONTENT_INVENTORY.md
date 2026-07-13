@@ -98,6 +98,25 @@ for its own sake.
 | Career Progression in Marketing | Concept: typical career paths and specialization points | Reference | Optional | Not Created |
 | Marketing Team Sizing by Company Stage | Benchmark: headcount ratios by stage and revenue | Empirical | Future | Not Created |
 
+#### Topic: Frameworks for Prioritization
+
+*(Added during implementation - not in the original Version 1 pass; a
+genuine gap the build surfaced, not scope creep.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Eisenhower Matrix | Concept: urgent-vs-important prioritization | Reference | Advanced | Not Created |
+| ICE / RICE Scoring | Framework: scoring models for prioritizing initiatives | Reference | Advanced | Not Created |
+
+#### Topic: Marketing Operating Rhythms
+
+*(Added during implementation, same as above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| OKRs vs. KPIs | Concept: the difference and when each is the right tool | Reference | Advanced | Not Created |
+| Quarterly Planning Cycles | Concept: how a marketing team's planning cadence actually works | Reference | Advanced | Not Created |
+
 ---
 
 ## Domain 2 - Brand & Positioning
@@ -142,9 +161,18 @@ for its own sake.
 |---|---|---|---|---|
 | Messaging Hierarchy | Concept: messaging hierarchy structure | Reference | Core | Not Created |
 | Messaging Hierarchy | Template: messaging house | Procedural | Core | Not Created |
-| Value Proposition | Framework: JTBD-based value proposition construction | Reference | Core | Not Created |
 | Message Testing | Concept: validating message-market fit | Reference | Advanced | Not Created |
 | Messaging Patterns | Messaging Library: worked examples by category | Craft Library | Advanced | Not Created |
+
+#### Topic: Value Proposition
+
+*(Promoted out of Messaging into its own Topic during implementation -
+the built site's real landing page already gave it independent standing;
+this brings the inventory into agreement.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| JTBD-Based Value Proposition Construction | Framework: JTBD-based value proposition construction | Reference | Core | Not Created |
 
 #### Topic: Crisis & Reputation
 
@@ -173,26 +201,33 @@ for its own sake.
 
 #### Topic: Competitive Intelligence
 
+*(Absorbs the former separate Analyst Relations topic - the built site
+groups both under one Competitive Intelligence destination.)*
+
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Competitive Monitoring | Concept: what to track and how often | Reference | Core | Not Created |
 | Competitive Monitoring | Checklist: competitive audit | Procedural | Core | Not Created |
 | Win/Loss Inputs | Playbook: feeding competitive intel into win/loss analysis | Procedural | Advanced | Not Created |
-
-#### Topic: Analyst Relations
-
-| Subtopic | Knowledge Object | Genre | Priority | Coverage |
-|---|---|---|---|---|
 | Working With Analyst Firms | Concept: how Gartner/Forrester-class relationships actually work | Reference | Advanced | Not Created |
 | Briefing Programs | Playbook: running an analyst briefing program | Procedural | Advanced | Not Created |
 
 ### Subdomain: Customer Understanding
 
-#### Topic: Buyer Personas & ICP
+#### Topic: Buyer Personas
+
+*(Split from the original combined "Buyer Personas & ICP" topic - the
+built site gives ICP independent standing, below, since it's a distinct
+enough concept from a persona to deserve its own destination.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Persona Construction | Template: buyer persona template | Procedural | Core | Not Created |
+
+#### Topic: Ideal Customer Profile (ICP)
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
 | ICP Definition & Scoring | Concept: ICP vs. persona, when to use each | Reference | Core | Not Created |
 | ICP Definition & Scoring | Framework: ICP scoring model | Reference | Advanced | Not Created |
 | Disqualification Criteria | Checklist: disqualifying leads against ICP | Procedural | Advanced | Not Created |
@@ -211,7 +246,11 @@ for its own sake.
 
 ### Subdomain: Go-to-Market
 
-#### Topic: GTM Planning
+#### Topic: Go-to-Market (GTM)
+
+*(Renamed from "GTM Planning"; also absorbs the former separate
+Fundraising & Investor Narrative topic below, since the built site
+doesn't give it independent standing.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
@@ -219,6 +258,8 @@ for its own sake.
 | GTM Sequencing | Template: GTM plan | Procedural | Core | Not Created |
 | Launch Tiering | Framework: launch tier classification (Tier 1/2/3) | Reference | Core | Not Created |
 | Why Plans Fail | Essay: why most GTM plans fail before launch, not after (essays backlog #6) | Argued | Core | Not Created |
+| The Investor Narrative vs. the Customer Narrative | Concept: how the two narratives differ and reinforce each other | Reference | Advanced | Not Created |
+| Fundraising Narrative Construction | Template: investor narrative outline | Procedural | Optional | Not Created |
 
 #### Topic: Product Strategy
 
@@ -228,7 +269,9 @@ for its own sake.
 
 ### Subdomain: Monetization
 
-#### Topic: Pricing & Packaging
+#### Topic: Pricing Strategy
+
+*(Renamed from "Pricing & Packaging.")*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
@@ -248,28 +291,29 @@ for its own sake.
 | Land-and-Expand Strategy | Concept: land-and-expand as a strategic motion | Reference | Advanced | Not Created |
 | Expansion in Practice | GTM Teardown: a named company's expansion move | Case | Advanced | Not Created |
 
-### Subdomain: Capital Strategy
-
-#### Topic: Fundraising & Investor Narrative
-
-| Subtopic | Knowledge Object | Genre | Priority | Coverage |
-|---|---|---|---|---|
-| The Investor Narrative vs. the Customer Narrative | Concept: how the two narratives differ and reinforce each other | Reference | Advanced | Not Created |
-| Fundraising Narrative Construction | Template: investor narrative outline | Procedural | Optional | Not Created |
-
 ---
 
 ## Domain 5 - Demand Generation & Growth
 
 ### Subdomain: Funnel-Based Generation
 
-#### Topic: Demand Generation
+#### Topic: Demand Gen
+
+*(Renamed from "Demand Generation"; also absorbs the former separate
+Performance & Paid Media topic below, since the built site doesn't give
+it independent standing.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Campaign Structure | Concept: campaign structure fundamentals | Reference | Core | Not Created |
 | MQL Definitions & Handoff | Concept: defining MQL/SQL and the sales handoff | Reference | Core | Not Created |
 | MQL Definitions & Handoff | Template: MQL definition worksheet | Procedural | Advanced | Not Created |
+| Paid Search | Concept: paid search fundamentals | Reference | Core | Not Created |
+| Paid Social | Concept: paid social fundamentals | Reference | Core | Not Created |
+| Programmatic & Display | Concept: programmatic buying fundamentals | Reference | Advanced | Not Created |
+| Retargeting | Playbook: retargeting sequence design | Procedural | Advanced | Not Created |
+| Paid Media Tooling | Software Comparison: paid media platforms | Catalog | Advanced | Not Created |
+| Paid Media Benchmarks | Benchmark: CAC and CTR by channel and industry | Empirical | Future | Not Created |
 
 #### Topic: Lead Generation
 
@@ -278,19 +322,6 @@ for its own sake.
 | Inbound & Outbound Tactics | Concept: inbound vs. outbound lead generation | Reference | Core | Not Created |
 | Lead Scoring | Framework: lead scoring model | Reference | Core | Not Created |
 | Why Cold Outbound Changed | Essay: why cold outbound stopped working and what replaced it (essays backlog #11) | Argued | Core | Not Created |
-
-### Subdomain: Paid Acquisition
-
-#### Topic: Performance & Paid Media
-
-| Subtopic | Knowledge Object | Genre | Priority | Coverage |
-|---|---|---|---|---|
-| Paid Search | Concept: paid search fundamentals | Reference | Core | Not Created |
-| Paid Social | Concept: paid social fundamentals | Reference | Core | Not Created |
-| Programmatic & Display | Concept: programmatic buying fundamentals | Reference | Advanced | Not Created |
-| Retargeting | Playbook: retargeting sequence design | Procedural | Advanced | Not Created |
-| Paid Media Tooling | Software Comparison: paid media platforms | Catalog | Advanced | Not Created |
-| Paid Media Benchmarks | Benchmark: CAC and CTR by channel and industry | Empirical | Future | Not Created |
 
 ### Subdomain: Loop-Based Growth
 
@@ -385,23 +416,29 @@ for its own sake.
 
 ### Subdomain: Owned & Earned
 
-#### Topic: Social Media
+#### Topic: Social Media Marketing
+
+*(Renamed from "Social Media.")*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Platform-Specific Practice | Concept: organic strategy by platform | Reference | Core | Not Created |
 | Social Media Tooling | Software Comparison: social scheduling/listening tools | Catalog | Optional | Not Created |
 
-#### Topic: Email & Newsletters
+#### Topic: Email Marketing
+
+*(Split from the original combined "Email & Newsletters" topic -
+Newsletter Craft moves to its own Newsletters topic, below.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Deliverability | Concept: email deliverability fundamentals | Reference | Core | Not Created |
 | Deliverability | Checklist: deliverability audit | Procedural | Advanced | Not Created |
 | List Strategy | Concept: list health and segmentation | Reference | Advanced | Not Created |
-| Newsletter Craft | Concept: newsletter structure and cadence | Reference | Core | Not Created |
 
-#### Topic: Community
+#### Topic: Community Marketing
+
+*(Renamed from "Community.")*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
@@ -418,7 +455,9 @@ for its own sake.
 | Webinar Production | Checklist: webinar production | Procedural | Core | Not Created |
 | Webinar Production | Playbook: webinar-to-pipeline follow-up | Procedural | Advanced | Not Created |
 
-#### Topic: Video & Podcast Media
+#### Topic: Video & Media Marketing
+
+*(Renamed from "Video & Podcast Media.")*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
@@ -426,16 +465,52 @@ for its own sake.
 | Podcast Marketing | Concept: podcasting as a marketing channel | Reference | Core | Not Created |
 | Podcast Marketing | Playbook: launching a branded podcast | Procedural | Advanced | Not Created |
 
+#### Topic: Newsletters
+
+*(Split from "Email & Newsletters," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Newsletter Craft | Concept: newsletter structure and cadence | Reference | Core | Not Created |
+
 ### Subdomain: Third-Party Reach
 
-#### Topic: Influencer, Affiliate & PR
+#### Topic: Influencer & Partnerships
+
+*(Split from the original combined "Influencer, Affiliate & PR" topic -
+PR moves to its own Public Relations topic, below.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Influencer Partnerships | Concept: influencer partnership models | Reference | Core | Not Created |
 | Affiliate Programs | Concept: affiliate marketing fundamentals | Reference | Core | Not Created |
 | Affiliate Programs | Playbook: launching an affiliate program | Procedural | Advanced | Not Created |
+
+#### Topic: Public Relations
+
+*(Split from "Influencer, Affiliate & PR," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
 | PR & Media Relations | Concept: PR fundamentals for a marketing team | Reference | Core | Not Created |
+
+### Subdomain: Retention Sequencing
+
+#### Topic: Lifecycle Marketing
+
+*(Moved here from Domain 11 - Customer Success & Retention's Orchestration
+subdomain. The built site's real Channels & Distribution landing page
+already grouped cross-channel lifecycle sequencing here as a distribution
+motion; moving the inventory row keeps one fact in one place, per
+Platform Structure's "one source of truth" principle, rather than
+describing the same three Knowledge Objects under two domains.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Onboarding Sequences | Playbook: onboarding sequence design | Procedural | Core | Not Created |
+| Onboarding Sequences | Swipe File: strong onboarding email sequences | Craft Library | Advanced | Not Created |
+| Stage-Triggered Messaging | Concept: lifecycle orchestration fundamentals | Reference | Core | Not Created |
+| Win-Back Campaigns | Playbook: win-back campaign design | Procedural | Advanced | Not Created |
 
 ---
 
@@ -457,9 +532,13 @@ for its own sake.
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Structured Data / Schema Markup | Concept: structured data fundamentals | Reference | Core | Already Created |
+| Technical SEO | Concept: crawlability, indexation, and site architecture | Reference | Core | Already Created |
 | Mobile-First Indexing | Concept: mobile-first indexing implications | Reference | Advanced | Not Created |
 | Internal Linking Practice | Concept: internal linking as an SEO discipline | Reference | Core | Not Created |
 | Technical Audit | Checklist: full technical SEO audit | Procedural | Core | Not Created |
+
+*(Technical SEO added during implementation - a real, already-published
+article whose subtopic wasn't yet reflected here.)*
 
 ### Subdomain: Semantic & Entity Understanding
 
@@ -470,13 +549,28 @@ for its own sake.
 | Entity Disambiguation | Concept: entity SEO fundamentals | Reference | Core | Already Created |
 | Knowledge Panel Presence | Concept: knowledge graphs and panel presence | Reference | Core | Already Created |
 
+#### Topic: Semantic SEO
+
+*(Added during implementation - a real, already-published article
+("Semantic SEO") whose topic wasn't yet reflected here. The built site
+gives it independent standing rather than folding it into Entity SEO &
+Knowledge Graphs.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Topic Modeling & Search Intent | Concept: topic modeling and content clusters built around search intent | Reference | Core | Already Created |
+
 #### Topic: Information Retrieval & RAG
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
-| Embeddings & Vector Search | Concept: embeddings and vector search fundamentals | Reference | Core | Not Created |
+| Embeddings & Vector Search | Concept: embeddings and vector search fundamentals | Reference | Core | Already Created |
 | Retrieval Mechanics | Concept: RAG mechanics | Reference | Core | Already Created |
 | Passage-Level Optimization | Concept: writing self-contained, retrievable passages | Reference | Core | Not Created |
+
+*(Embeddings & Vector Search coverage corrected from Not Created to
+Already Created - this row was already published and the inventory
+hadn't caught up.)*
 
 ### Subdomain: Answer & Generative Optimization
 
@@ -493,8 +587,12 @@ for its own sake.
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Citation Optimization | Concept: GEO fundamentals | Reference | Core | Already Created |
+| AI Search Overview | Concept: how AI-native search products retrieve and rank sources differently from Google | Reference | Advanced | Already Created |
 | Cross-Platform AI Visibility | Benchmark: citation rate by platform (ChatGPT, Claude, Gemini, Perplexity) | Empirical | Future | Not Created |
 | GEO's Trajectory | Essay: SEO was never really about Google (essays backlog #7) | Argued | Core | Not Created |
+
+*(AI Search Overview added during implementation, same reason as
+Technical SEO and Semantic SEO above.)*
 
 ### Subdomain: Specialized Contexts
 
@@ -567,7 +665,10 @@ for its own sake.
 
 ### Subdomain: Product Marketing
 
-#### Topic: Launch & Positioning
+#### Topic: Product Marketing
+
+*(Renamed from "Launch & Positioning" - the built site's landing page
+uses the domain-function name directly.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
@@ -596,25 +697,40 @@ for its own sake.
 
 ### Subdomain: Motion by Audience
 
-#### Topic: B2B, B2C & Enterprise Marketing
+#### Topic: B2B Marketing
+
+*(Split from the original combined "B2B, B2C & Enterprise Marketing"
+topic - the built site gives each business model its own destination.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | B2B Marketing Fundamentals | Concept: longer cycles, multi-stakeholder buying | Reference | Core | Not Created |
-| B2C Marketing Fundamentals | Concept: volume-driven consumer marketing | Reference | Core | Not Created |
-| Enterprise Marketing | Concept: procurement and security review cycles | Reference | Core | Not Created |
-| Enterprise Marketing | Playbook: navigating an enterprise procurement cycle | Procedural | Advanced | Not Created |
 
-#### Topic: Developer Marketing
+#### Topic: B2C Marketing
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
-| Developer-Focused GTM | Concept: developer marketing fundamentals | Reference | Core | Not Created |
-| Community-Led Growth for Technical Audiences | Concept: dev community as a growth channel | Reference | Advanced | Not Created |
+| B2C Marketing Fundamentals | Concept: volume-driven consumer marketing | Reference | Core | Not Created |
+
+#### Topic: Enterprise Marketing
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Enterprise Marketing Fundamentals | Concept: procurement and security review cycles | Reference | Core | Not Created |
+| Navigating an Enterprise Procurement Cycle | Playbook: navigating an enterprise procurement cycle | Procedural | Advanced | Not Created |
+
+*(Developer Marketing, formerly a topic under this domain, moved to
+Domain 13 - Operations & Technology, where the built site actually
+groups it. See that domain's Developer Marketing topic.)*
 
 ---
 
-## Domain 11 - Customer Success & Lifecycle Marketing
+## Domain 11 - Customer Success & Retention
+
+*(Renamed from "Customer Success & Lifecycle Marketing" - Lifecycle
+Marketing moved to Domain 7 - Channels & Distribution, where the built
+site actually groups it as a distribution motion. See that domain's
+Lifecycle Marketing topic.)*
 
 ### Subdomain: Journey
 
@@ -626,46 +742,43 @@ for its own sake.
 | End-to-End Mapping | Template: customer journey map | Procedural | Core | Not Created |
 | Stage Ownership Across Domains | Concept: which domain owns which journey stage | Reference | Advanced | Not Created |
 
-### Subdomain: Orchestration
-
-#### Topic: Lifecycle Marketing
-
-| Subtopic | Knowledge Object | Genre | Priority | Coverage |
-|---|---|---|---|---|
-| Onboarding Sequences | Playbook: onboarding sequence design | Procedural | Core | Not Created |
-| Onboarding Sequences | Swipe File: strong onboarding email sequences | Craft Library | Advanced | Not Created |
-| Stage-Triggered Messaging | Concept: lifecycle orchestration fundamentals | Reference | Core | Not Created |
-| Win-Back Campaigns | Playbook: win-back campaign design | Procedural | Advanced | Not Created |
-
 ### Subdomain: Retention
 
-#### Topic: Customer Success & Retention
+#### Topic: Customer Success
+
+*(Split from the original combined "Customer Success & Retention" topic;
+also absorbs two rows from the former separate Advocacy & Voice of
+Customer topic, which the built site doesn't give independent standing.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Health Scoring | Framework: customer health scoring model | Reference | Core | Not Created |
+| NPS & Voice of Customer | Concept: NPS and VoC program fundamentals | Reference | Core | Not Created |
+| Reference Programs | Playbook: building a customer reference program | Procedural | Advanced | Not Created |
+
+#### Topic: Retention & Churn
+
+*(Split from "Customer Success & Retention," above; also absorbs one row
+from the former Advocacy & Voice of Customer topic.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
 | Churn Diagnosis | Checklist: churn-risk triage | Procedural | Core | Not Created |
 | Retention as a Product Problem | Essay: retention is a product problem wearing a marketing costume (essays backlog #9) | Argued | Core | Not Created |
 | Retention Benchmarks | Benchmark: retention rates by segment | Empirical | Future | Not Created |
+| User-Generated Content Programs | Concept: UGC program design | Reference | Optional | Not Created |
 
 ### Subdomain: Growth from Base
 
-#### Topic: Expansion
+#### Topic: Expansion & Upsell
+
+*(Renamed from "Expansion"; absorbs the remaining row from the former
+Advocacy & Voice of Customer topic.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Upsell/Cross-Sell Motion | Concept: expansion revenue mechanics | Reference | Core | Not Created |
 | Expansion Playbooks | Playbook: expansion campaign design | Procedural | Advanced | Not Created |
-
-### Subdomain: Voice
-
-#### Topic: Advocacy & Voice of Customer
-
-| Subtopic | Knowledge Object | Genre | Priority | Coverage |
-|---|---|---|---|---|
-| Reference Programs | Playbook: building a customer reference program | Procedural | Advanced | Not Created |
-| NPS & Voice of Customer | Concept: NPS and VoC program fundamentals | Reference | Core | Not Created |
-| User-Generated Content Programs | Concept: UGC program design | Reference | Optional | Not Created |
 | Case Study Production | Case Study: a real, cooperative Kynetiq client case study | Case | Core | Not Created |
 
 ---
@@ -683,18 +796,30 @@ for its own sake.
 
 ### Subdomain: Account-Based
 
-#### Topic: ABM & ABX
+#### Topic: ABM
+
+*(Split from the original combined "ABM & ABX" topic - ABX gets its own
+destination, below.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Account Selection | Framework: account selection model | Reference | Core | Not Created |
 | Orchestrated Multi-Touch | Playbook: ABM orchestration across channels | Procedural | Core | Not Created |
-| ABX (Experience Design) | Concept: ABX as distinct from ABM | Reference | Advanced | Not Created |
 | ABM in Practice | Company Breakdown: a notable ABM program | Case | Advanced | Not Created |
+
+#### Topic: ABX (Account-Based Experience)
+
+*(Split from "ABM & ABX," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| ABX as Distinct From ABM | Concept: ABX as distinct from ABM | Reference | Advanced | Not Created |
 
 ### Subdomain: Motion Alignment
 
-#### Topic: Inbound/Outbound
+#### Topic: Inbound & Outbound
+
+*(Renamed from "Inbound/Outbound.")*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
@@ -717,13 +842,22 @@ for its own sake.
 
 ### Subdomain: MarTech Systems
 
-#### Topic: CRM, Stack & Integrations
+#### Topic: CRM
+
+*(Split from the original combined "CRM, Stack & Integrations" topic -
+Martech and Integrations get their own destinations, below.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
-| Platform Selection | Concept: CRM/martech selection criteria | Reference | Core | Not Created |
-| Integration Architecture | Concept: integration architecture fundamentals | Reference | Advanced | Not Created |
-| CMS as a Topic | Concept: CMS selection for marketing teams | Reference | Advanced | Not Created |
+| Platform Selection Criteria | Concept: CRM/martech selection criteria | Reference | Core | Not Created |
+
+#### Topic: Martech Stack
+
+*(Split from "CRM, Stack & Integrations," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| CMS Selection for Marketing Teams | Concept: CMS selection for marketing teams | Reference | Advanced | Not Created |
 | Martech Landscape | Martech Landscape: categorized map of the martech market | Catalog | Future | Not Created |
 | Vendor Profiles | Vendor Profile: individual tool entries | Catalog | Advanced | Not Created |
 | Pricing Comparisons | Pricing Comparison: martech pricing by category | Catalog | Advanced | Not Created |
@@ -735,31 +869,61 @@ for its own sake.
 | Rules-Based Workflows | Concept: marketing automation fundamentals (distinct from AI automation) | Reference | Core | Not Created |
 | Lead-Scoring Platforms | Tool Review: marketing automation platforms | Catalog | Advanced | Not Created |
 
+#### Topic: Integrations & APIs
+
+*(Split from "CRM, Stack & Integrations," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Integration Architecture Fundamentals | Concept: integration architecture fundamentals | Reference | Advanced | Not Created |
+
+#### Topic: Developer Marketing
+
+*(Moved here from Domain 10 - Product & Revenue, where the built site
+originally had it; the built site's Operations & Technology landing page
+groups it here instead, alongside the other technical-audience-facing
+topics.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Developer-Focused GTM | Concept: developer marketing fundamentals | Reference | Core | Not Created |
+| Community-Led Growth for Technical Audiences | Concept: dev community as a growth channel | Reference | Advanced | Not Created |
+
 ### Subdomain: Revenue Operations
 
-#### Topic: RevOps (Umbrella)
+#### Topic: RevOps
+
+*(Renamed from "RevOps (Umbrella).")*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | RevOps as Umbrella, Not Peer | Concept: RevOps unifying marketing-ops and sales-ops | Reference | Core | Not Created |
 | Forecasting & Pipeline Management | Concept: forecasting fundamentals for RevOps | Reference | Advanced | Not Created |
 
-#### Topic: Marketing Ops & Sales Ops
+#### Topic: Marketing Ops
+
+*(Split from the original combined "Marketing Ops & Sales Ops" topic;
+also absorbs the former separate Compliance & Legal topic's rows, since
+the built site doesn't give Compliance & Legal independent standing.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Marketing Ops as a Function | Concept: marketing ops scope and responsibilities | Reference | Core | Not Created |
-| Sales Ops as a Function | Concept: sales ops scope and responsibilities | Reference | Core | Not Created |
+| GDPR & Data Privacy | Concept: GDPR fundamentals for marketers | Reference | Core | Not Created |
+| CAN-SPAM & Email Compliance | Checklist: email compliance audit | Procedural | Core | Not Created |
 
-### Subdomain: Governance
+#### Topic: Sales Ops
 
-#### Topic: Compliance & Legal
+*(Split from "Marketing Ops & Sales Ops," above.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
-| GDPR & Data Privacy | Concept: GDPR fundamentals for marketers | Reference | Core | Not Created |
-| CAN-SPAM & Email Compliance | Checklist: email compliance audit | Procedural | Core | Not Created |
-| Claims Substantiation | Concept: substantiating marketing claims | Reference | Advanced | Not Created |
+| Sales Ops as a Function | Concept: sales ops scope and responsibilities | Reference | Core | Not Created |
+
+*(Claims Substantiation, formerly under a separate Compliance & Legal
+topic, has no obvious new home in the built structure and is parked here
+as unplaced backlog until a Domain revisit assigns it one: Concept:
+substantiating marketing claims | Reference | Advanced | Not Created.)*
 
 ---
 
@@ -776,33 +940,55 @@ for its own sake.
 
 ### Subdomain: Causal Measurement
 
-#### Topic: Attribution & Incrementality
+#### Topic: Attribution
+
+*(Renamed from "Attribution & Incrementality.")*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
-| Attribution Modeling | Concept: attribution models and their assumptions | Reference | Core | Not Created |
+| Attribution Modeling Approaches | Concept: attribution models and their assumptions | Reference | Core | Not Created |
 | Attribution as a Model, Not a Record | Essay: attribution is a model of reality, not a record of it (essays backlog #5) | Argued | Core | Not Created |
 | Marketing Mix Modeling | Concept: MMM fundamentals | Reference | Advanced | Not Created |
 | Incrementality Testing | Playbook: designing an incrementality test | Procedural | Advanced | Not Created |
 
 ### Subdomain: Testing
 
-#### Topic: Experimentation & Optimization
+#### Topic: Experimentation
+
+*(Split from the original combined "Experimentation & Optimization"
+topic - Conversion Optimization gets its own destination, below.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Test Design & Statistical Rigor | Checklist: experiment design review | Procedural | Core | Not Created |
-| Conversion Optimization | Concept: CRO fundamentals | Reference | Core | Not Created |
+
+#### Topic: Conversion Rate Optimization (CRO)
+
+*(Split from "Experimentation & Optimization," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| CRO Fundamentals | Concept: CRO fundamentals | Reference | Core | Not Created |
 
 ### Subdomain: Applied Analytics
 
-#### Topic: Product & Web Analytics
+#### Topic: Product Analytics
+
+*(Split from the original combined "Product & Web Analytics" topic - Web
+Analytics gets its own destination, below.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Behavioral Analytics | Concept: product analytics fundamentals | Reference | Core | Not Created |
 | Funnel Instrumentation | Checklist: funnel instrumentation audit | Procedural | Advanced | Not Created |
-| Analytics Tooling | Software Comparison: analytics platforms | Catalog | Advanced | Not Created |
+
+#### Topic: Web Analytics
+
+*(Split from "Product & Web Analytics," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Analytics Tooling Landscape | Software Comparison: analytics platforms | Catalog | Advanced | Not Created |
 
 ### Subdomain: Communication
 
@@ -820,22 +1006,48 @@ for its own sake.
 
 ### Subdomain: Principles
 
-#### Topic: UX & UI for Marketing
+#### Topic: User Experience (UX)
+
+*(Split from the original combined "UX & UI for Marketing" topic - UI
+and Design Systems get their own destinations, below and further down
+this domain.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Conversion-Focused Design Principles | Concept: conversion-focused UX principles | Reference | Core | Not Created |
-| Design Systems | Concept: design systems for marketing surfaces | Reference | Advanced | Not Created |
+
+#### Topic: User Interface (UI)
+
+*(Split from "UX & UI for Marketing," above. No Content Inventory row
+currently maps here - the built site's landing page anticipates this
+destination ahead of a row being scoped for it, which is normal for a
+backlog that keeps growing rather than a gap to close urgently.)*
 
 ### Subdomain: Surfaces
 
-#### Topic: Landing Pages & Websites
+#### Topic: Landing Pages
+
+*(Split from the original combined "Landing Pages & Websites" topic -
+Websites gets its own destination, below.)*
 
 | Subtopic | Knowledge Object | Genre | Priority | Coverage |
 |---|---|---|---|---|
 | Landing Page Architecture | Concept: landing page information hierarchy | Reference | Core | Not Created |
 | Landing Page Patterns | Swipe File: strong landing page examples | Craft Library | Advanced | Not Created |
 | Landing Page Redesign in Practice | Campaign Breakdown: a redesign and its conversion impact | Case | Advanced | Not Created |
+
+#### Topic: Websites & CMS
+
+*(Split from "Landing Pages & Websites," above. No Content Inventory row
+currently maps here either, same note as User Interface, above.)*
+
+#### Topic: Design Systems
+
+*(Split out of "UX & UI for Marketing," above.)*
+
+| Subtopic | Knowledge Object | Genre | Priority | Coverage |
+|---|---|---|---|---|
+| Design Systems for Marketing Surfaces | Concept: design systems for marketing surfaces | Reference | Advanced | Not Created |
 
 ### Subdomain: Performance
 

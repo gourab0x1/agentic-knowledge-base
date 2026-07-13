@@ -1,0 +1,23 @@
+{
+  "title": "Playbooks",
+  "icon": "ClipboardList",
+  "pages": [
+    "index",
+    "seo",
+    "geo",
+    "aeo",
+    "ai-seo",
+    "content",
+    "demand-gen",
+    "product-marketing",
+    "gtm",
+    "outbound",
+    "inbound",
+    "email",
+    "linkedin",
+    "abm",
+    "ai-agents",
+    "automation",
+    "growth-systems"
+  ]
+}

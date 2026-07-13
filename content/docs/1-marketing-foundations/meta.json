@@ -3,6 +3,13 @@
   "icon": "BookOpen",
   "pages": [
     "index",
-    "fundamentals"
-  ]
+    "what-marketing-is",
+    "how-the-library-fits-together",
+    "foundational-frameworks",
+    "named-mental-models",
+    "org-design-careers",
+    "frameworks-for-prioritization",
+    "marketing-operating-rhythms"
+  ],
+  "root": true
 }

@@ -2,6 +2,11 @@
   "title": "Customer Success & Retention",
   "icon": "HeartHandshake",
   "pages": [
-    "index"
-  ]
+    "index",
+    "customer-journey",
+    "customer-success",
+    "retention",
+    "expansion"
+  ],
+  "root": true
 }

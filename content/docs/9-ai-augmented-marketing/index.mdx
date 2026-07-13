@@ -1,0 +1,50 @@
+---
+title: AI-Augmented Marketing
+description: How a marketer uses AI as a working tool - not how content gets found by one.
+kind: Concept
+genre: Reference
+domain: AI-Augmented Marketing
+subdomain: Foundations
+topic: Domain Overview
+subtopic: AI Fundamentals Overview
+difficulty: Beginner
+priority: Core
+status: Published
+coverage: Already Created
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+
+Most marketing AI content skips straight to tool tutorials. This domain covers the layer beneath that - what's actually happening when you use an AI tool - because the concepts here explain *why* prompting, RAG, and agents behave the way they do everywhere else in this domain.
+
+## Machine learning, in one model
+
+A machine learning model is a function with millions or billions of internal parameters, tuned ("trained") on large amounts of example data until it can predict outputs - the next word, a classification, a recommendation - from new inputs it hasn't seen before. It doesn't "know" facts the way a database does; it has learned statistical patterns from its training data.
+
+## Where generative AI fits
+
+Generative AI models (like large language models - see [Large Language Models](/docs/9-ai-augmented-marketing/ai-fundamentals-for-marketers/what-an-llm-is/)) are trained to predict the most plausible continuation of a sequence - text, image, or audio. Applied at scale with enough data and compute, this produces models that can write, summarize, translate, and reason about novel inputs.
+
+## Why this matters for marketing
+
+Every AI marketing application in this domain builds on the same core mechanism:
+
+- **Content generation** - predicting plausible text continuations.
+- **Prompt engineering** ([Prompt Engineering](/docs/9-ai-augmented-marketing/prompting-context/prompt-engineering/)) - shaping the input so the predicted continuation is useful.
+- **RAG** ([Retrieval-Augmented Generation](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/)) - feeding the model relevant facts at generation time, because it doesn't reliably "know" specific, current information on its own.
+- **Agents** ([AI Agents](/docs/9-ai-augmented-marketing/ai-agents-agentic-workflows/deploying-agents-for-marketing-tasks/)) - using the model's predictions to decide which action to take next, in a loop.
+
+<Callout type="info">
+"Hallucination" - a model confidently stating something false - isn't a bug in the traditional sense. It's a direct consequence of how these models generate output: plausible-sounding continuations, not verified facts. This is precisely the failure mode that RAG and structured data (see [Structured Data](/docs/8-search-ai-visibility/technical-health-structured-data/structured-data-schema-markup/)) exist to reduce.
+</Callout>
+
+## Topic areas
+
+<Cards>
+	<Card href="/docs/9-ai-augmented-marketing/ai-fundamentals-for-marketers/" title="AI Fundamentals for Marketers" />
+	<Card href="/docs/9-ai-augmented-marketing/prompting-context/" title="Prompting & Context" />
+	<Card href="/docs/9-ai-augmented-marketing/ai-agents-agentic-workflows/" title="AI Agents & Agentic Workflows" />
+	<Card href="/docs/9-ai-augmented-marketing/ai-driven-automation/" title="AI-Driven Automation" />
+</Cards>

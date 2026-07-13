@@ -1,0 +1,22 @@
+{
+  "title": "Essays",
+  "icon": "PenLine",
+  "pages": [
+    "index",
+    "marketing",
+    "strategy",
+    "gtm",
+    "ai",
+    "search",
+    "product",
+    "startup",
+    "leadership",
+    "psychology",
+    "systems-thinking",
+    "philosophy",
+    "reviews",
+    "opinions",
+    "contrarian-ideas",
+    "long-form"
+  ]
+}

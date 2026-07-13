@@ -1,0 +1,22 @@
+{
+  "title": "Reviews & Comparisons",
+  "icon": "Star",
+  "pages": [
+    "index",
+    "best-tools",
+    "tool-reviews",
+    "software-reviews",
+    "ai-reviews",
+    "platform-comparisons",
+    "feature-comparisons",
+    "pricing-comparisons",
+    "alternatives",
+    "buyers-guides",
+    "stack-recommendations",
+    "product-rankings",
+    "top-lists",
+    "roundups",
+    "vendor-comparisons",
+    "decision-guides"
+  ]
+}

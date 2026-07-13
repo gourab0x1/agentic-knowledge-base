@@ -1,6 +1,5 @@
-import { defineConfig, defineDocs, defineCollections } from 'fumadocs-mdx/config';
+import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
-import { z } from 'zod';
 
 // You can customize Zod schemas for frontmatter and `meta.json` here
 // see https://fumadocs.dev/docs/mdx/collections
@@ -17,18 +16,107 @@ export const docs = defineDocs({
   },
 });
 
-// Flat collection, no sidebar tree - long-form essays, separate from the docs taxonomy
-export const essays = defineCollections({
-  type: 'doc',
+// Every other top-level collection (Essays, Playbooks, Templates, ...) is a
+// separate defineDocs source with its own folder tree, sidebar, and route -
+// see docs/PLATFORM_STRUCTURE.md for why these stay independent collections
+// rather than being merged into Knowledge Base or Resource Library.
+export const essays = defineDocs({
   dir: 'content/essays',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.string(),
-  }),
-  postprocess: {
-    includeProcessedMarkdown: true,
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
   },
+  meta: { schema: metaSchema },
+});
+
+export const playbooks = defineDocs({
+  dir: 'content/playbooks',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const templates = defineDocs({
+  dir: 'content/templates',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const aiSkills = defineDocs({
+  dir: 'content/ai-skills',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const caseStudies = defineDocs({
+  dir: 'content/case-studies',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const reviews = defineDocs({
+  dir: 'content/reviews',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const bookNotes = defineDocs({
+  dir: 'content/book-notes',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const library = defineDocs({
+  dir: 'content/library',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const research = defineDocs({
+  dir: 'content/research',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const directory = defineDocs({
+  dir: 'content/directory',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
+});
+
+export const glossary = defineDocs({
+  dir: 'content/glossary',
+  docs: {
+    schema: pageSchema,
+    postprocess: { includeProcessedMarkdown: true },
+  },
+  meta: { schema: metaSchema },
 });
 
 export default defineConfig({

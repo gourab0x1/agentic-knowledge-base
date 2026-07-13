@@ -1,0 +1,27 @@
+{
+  "title": "Templates",
+  "icon": "LayoutTemplate",
+  "pages": [
+    "index",
+    "messaging",
+    "positioning",
+    "icp",
+    "personas",
+    "gtm",
+    "campaigns",
+    "email",
+    "linkedin",
+    "cold-outreach",
+    "newsletters",
+    "reports",
+    "dashboards",
+    "sops",
+    "documentation",
+    "prompt-templates",
+    "ai-agent-templates",
+    "claude-templates",
+    "cursor-rules",
+    "md-skills",
+    "checklists"
+  ]
+}

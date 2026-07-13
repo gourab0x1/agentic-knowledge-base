@@ -1,0 +1,17 @@
+{
+  "title": "Search & AI Visibility",
+  "icon": "Search",
+  "root": true,
+  "pages": [
+    "index",
+    "crawling-indexing",
+    "technical-health-structured-data",
+    "entity-seo-knowledge-graphs",
+    "semantic-seo",
+    "information-retrieval-rag",
+    "answer-engine-optimization-aeo",
+    "generative-engine-optimization-geo",
+    "local-international-ecommerce-programmatic-seo",
+    "search-ai-visibility-analytics"
+  ]
+}

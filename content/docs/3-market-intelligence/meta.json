@@ -2,6 +2,12 @@
   "title": "Market Intelligence & Research",
   "icon": "Telescope",
   "pages": [
-    "index"
-  ]
+    "index",
+    "market-research",
+    "competitive-intelligence",
+    "buyer-personas",
+    "icp",
+    "user-research"
+  ],
+  "root": true
 }

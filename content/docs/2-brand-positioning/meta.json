@@ -2,6 +2,12 @@
   "title": "Brand & Positioning",
   "icon": "Target",
   "pages": [
-    "index"
-  ]
+    "index",
+    "branding",
+    "positioning",
+    "messaging",
+    "category-design",
+    "value-proposition"
+  ],
+  "root": true
 }

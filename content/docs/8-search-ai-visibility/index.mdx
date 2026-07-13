@@ -1,0 +1,51 @@
+---
+title: Search & AI Visibility
+description: How content gets found, understood, and cited - by search engines and by AI systems - and measured once it is.
+kind: Concept
+genre: Reference
+domain: Search & AI Visibility
+subdomain: Technical Foundations
+topic: Domain Overview
+subtopic: SEO Fundamentals
+difficulty: Beginner
+priority: Core
+status: Published
+coverage: Already Created
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+
+Search engine optimization is the practice of shaping a site so that search engines can find, understand, and rank its content for relevant queries. Everything else in this domain - technical, semantic, entity, and programmatic SEO, plus answer and generative engine optimization for AI systems - is a specialization of three underlying stages: **crawling**, **indexing**, and **ranking**.
+
+## The three stages
+
+1. **Crawling** - Search engine bots (Googlebot, Bingbot) discover URLs by following links and reading sitemaps. A page that isn't crawled can't rank, no matter how good it is.
+2. **Indexing** - Crawled pages are parsed, rendered, and stored in the search engine's index, keyed to the entities and topics they cover.
+3. **Ranking** - At query time, the engine scores indexed pages against hundreds of signals - relevance, authority, page experience - and orders results.
+
+<Callout type="info">
+A page can be crawled but not indexed (thin or duplicate content), and indexed but not ranked well (low authority or relevance). Diagnosing *which* stage is failing is the first step in any SEO audit.
+</Callout>
+
+## Core ranking factors
+
+- **Relevance** - how well content matches query intent, not just keyword overlap.
+- **Authority** - backlinks and entity trust signals pointing to the domain and page.
+- **Technical health** - crawlability, indexability, and rendering, covered under Technical Foundations below.
+- **Page experience** - Core Web Vitals and mobile usability, covered in [Web Performance](/docs/16-design-experience/web-performance/).
+
+## Topic areas
+
+<Cards>
+	<Card href="/docs/8-search-ai-visibility/crawling-indexing/" title="Crawling & Indexing" />
+	<Card href="/docs/8-search-ai-visibility/technical-health-structured-data/" title="Technical Health & Structured Data" />
+	<Card href="/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/" title="Entity SEO & Knowledge Graphs" />
+	<Card href="/docs/8-search-ai-visibility/semantic-seo/" title="Semantic SEO" />
+	<Card href="/docs/8-search-ai-visibility/information-retrieval-rag/" title="Information Retrieval & RAG" />
+	<Card href="/docs/8-search-ai-visibility/answer-engine-optimization-aeo/" title="Answer Engine Optimization (AEO)" />
+	<Card href="/docs/8-search-ai-visibility/generative-engine-optimization-geo/" title="Generative Engine Optimization (GEO)" />
+	<Card href="/docs/8-search-ai-visibility/local-international-ecommerce-programmatic-seo/" title="Local, International, Ecommerce & Programmatic SEO" />
+	<Card href="/docs/8-search-ai-visibility/search-ai-visibility-analytics/" title="Search & AI Visibility Analytics" />
+</Cards>

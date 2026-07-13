@@ -1,0 +1,44 @@
+---
+title: AI Automation
+description: Automating repetitive marketing operations with AI-driven workflows and tooling.
+kind: Concept
+genre: Reference
+domain: AI-Augmented Marketing
+subdomain: Applied Capability
+topic: AI-Driven Automation
+subtopic: Task Automation vs. Platform Automation
+difficulty: Intermediate
+priority: Core
+status: Published
+coverage: Already Created
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+
+AI automation applies AI models - generative and otherwise - to marketing operations that were previously manual or rule-based, extending beyond content generation into campaign execution, data processing, and reporting.
+
+## Rule-based vs. AI-driven automation
+
+Traditional marketing automation ([Marketing Automation](/docs/13-operations-technology/martech-systems/marketing-automation/)) runs on explicit, deterministic rules: "if a lead fills out this form, send this email." AI automation adds a layer that can handle **ambiguous or unstructured inputs** - classifying an inbound message's intent, drafting a personalized response, or summarizing a messy dataset - where a fixed rule set would be impractical to write by hand.
+
+## Common applications
+
+- **Content operations** - drafting, tagging, and routing content through review pipelines (see [Agentic Workflows](/docs/9-ai-augmented-marketing/ai-agents-agentic-workflows/multi-step-agentic-workflows/)).
+- **Lead qualification** - using models to score and route leads based on unstructured signals (firmographic data, message content) alongside structured CRM fields.
+- **Reporting synthesis** - generating narrative summaries from dashboards instead of manually writing weekly reports.
+- **Personalization at scale** - generating variant messaging per segment beyond what manual copywriting can sustain.
+
+## Where automation needs guardrails
+
+AI automation increases throughput, but also increases the blast radius of an undetected error - a bad automated rule sends one wrong email; a bad automated *agent* can send thousands of subtly wrong ones before anyone notices.
+
+<Callout type="warn">
+Any AI automation that takes an external-facing action (sending an email, publishing content, modifying a live campaign) should have a human checkpoint or a tight confidence threshold before that action ships, not just before the system is deployed.
+</Callout>
+
+## Related
+
+- [AI Agents](/docs/9-ai-augmented-marketing/ai-agents-agentic-workflows/deploying-agents-for-marketing-tasks/)
+- [Marketing Automation](/docs/13-operations-technology/martech-systems/marketing-automation/)
+- [Agentic Workflows](/docs/9-ai-augmented-marketing/ai-agents-agentic-workflows/multi-step-agentic-workflows/)

@@ -2,6 +2,12 @@
   "title": "Sales & Enablement",
   "icon": "Handshake",
   "pages": [
-    "index"
-  ]
+    "index",
+    "sales-enablement",
+    "abm",
+    "abx",
+    "inbound-outbound",
+    "partnerships"
+  ],
+  "root": true
 }

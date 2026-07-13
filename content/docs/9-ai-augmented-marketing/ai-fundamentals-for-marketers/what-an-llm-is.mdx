@@ -1,0 +1,43 @@
+---
+title: Large Language Models
+description: How LLMs are trained, what "context window" and "tokens" mean, and their practical limits.
+kind: Concept
+genre: Reference
+domain: AI-Augmented Marketing
+subdomain: Foundations
+topic: AI Fundamentals for Marketers
+subtopic: What an LLM Is
+difficulty: Beginner
+priority: Core
+status: Published
+coverage: Already Created
+---
+
+Large language models (LLMs) are the generative models behind tools like ChatGPT, Claude, and Gemini. Understanding a handful of their mechanical properties explains most of their practical strengths and limits.
+
+## Tokens
+
+LLMs don't process text as words or characters - they process **tokens**, sub-word units that a fixed vocabulary breaks text into. This is why LLM pricing and limits are measured in tokens, not words, and why the same sentence can cost different amounts in different languages (tokenizers are typically optimized for English first).
+
+## Context window
+
+The **context window** is the maximum number of tokens a model can consider at once - the prompt, any retrieved documents, conversation history, and the response combined. Once content exceeds the window, the model literally cannot see it. This is the direct constraint that makes [RAG](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/) necessary for grounding responses in large document sets: instead of feeding an entire knowledge base into the context window, a retrieval step selects only the most relevant fragments.
+
+## Training vs. inference
+
+- **Training** is the (extremely expensive, infrequent) process of tuning model parameters on large datasets. A model's "knowledge cutoff" is the point where its training data ends.
+- **Inference** is every individual time you send the model a prompt and get a response - using the already-trained model, not modifying it.
+
+This distinction is why an LLM can't "learn" a new fact permanently from a single conversation; each conversation happens at inference time, against a frozen set of parameters.
+
+## Practical implications for marketers
+
+- Knowledge cutoffs mean LLMs need retrieval (RAG) or search-tool access for current information - relevant when evaluating any AI marketing tool's claims about "real-time" data.
+- Longer context windows reduce (but don't eliminate) the need for retrieval, at higher cost per request.
+- Model output is probabilistic, not deterministic - the same prompt can produce different output on different runs, which matters for QA processes in [AI-Driven Automation](/docs/9-ai-augmented-marketing/ai-driven-automation/task-automation-vs-platform-automation/).
+
+## Related
+
+- [AI Fundamentals](/docs/9-ai-augmented-marketing/)
+- [Retrieval-Augmented Generation (RAG)](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/)
+- [Prompt Engineering](/docs/9-ai-augmented-marketing/prompting-context/prompt-engineering/)

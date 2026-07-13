@@ -2,6 +2,14 @@
   "title": "Analytics & Measurement",
   "icon": "ChartColumn",
   "pages": [
-    "index"
-  ]
+    "index",
+    "analytics-fundamentals",
+    "attribution",
+    "experimentation",
+    "conversion-optimization",
+    "product-analytics",
+    "web-analytics",
+    "dashboards-reporting"
+  ],
+  "root": true
 }

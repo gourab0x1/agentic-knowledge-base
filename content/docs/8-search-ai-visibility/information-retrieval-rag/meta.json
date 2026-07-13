@@ -1,0 +1,9 @@
+{
+  "title": "Information Retrieval & RAG",
+  "pages": [
+    "index",
+    "embeddings-and-vector-search",
+    "retrieval-mechanics",
+    "passage-level-optimization"
+  ]
+}

@@ -1,0 +1,41 @@
+---
+title: AI Search
+description: How AI-native search products (Perplexity, SearchGPT) retrieve and rank sources differently from Google.
+kind: Concept
+genre: Reference
+domain: Search & AI Visibility
+subdomain: Answer & Generative Optimization
+topic: Generative Engine Optimization (GEO)
+subtopic: AI Search Overview
+difficulty: Intermediate
+priority: Advanced
+status: Published
+coverage: Already Created
+---
+
+AI search products - Perplexity, ChatGPT's browsing/search mode, Google's AI Overviews - answer queries with a synthesized response backed by cited sources, rather than a ranked list of links. Understanding how they select those sources is the practical foundation for both [AEO](/docs/8-search-ai-visibility/answer-engine-optimization-aeo/featured-snippets/) and [GEO](/docs/8-search-ai-visibility/generative-engine-optimization-geo/citation-optimization/).
+
+## The general pipeline
+
+1. **Query understanding** - the system interprets intent, sometimes decomposing a complex question into sub-queries.
+2. **Retrieval** - relevant documents are pulled from a search index or live web crawl, using a mix of lexical and semantic matching (see [Information Retrieval](/docs/8-search-ai-visibility/information-retrieval-rag/embeddings-and-vector-search/)).
+3. **Ranking/filtering** - retrieved candidates are scored for relevance and, often, source trustworthiness.
+4. **Generation** - an LLM synthesizes a response grounded in the selected sources, ideally with inline citations back to them.
+
+This is the same [RAG](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/) pattern described elsewhere in this library, applied at the scale of the open web instead of a single document store.
+
+## How it differs from classic search ranking
+
+- **Fewer sources matter per query** - a generated answer might draw on 3–8 sources, compared to the ten-plus links on a classic results page, which raises the bar for inclusion.
+- **Freshness and crawl access matter more directly** - some AI search products crawl live at query time rather than relying solely on a pre-built index.
+- **Synthesis can favor clarity over authority** - a smaller, clearly-written source can be cited over a larger but poorly structured authoritative one, if it answers the specific sub-query more cleanly.
+
+## Practical implications
+
+Content that performs well in AI search tends to share the same structural properties as content that performs well under AEO and GEO: clear entity references, self-contained passages, and explicit factual structure - reinforcing that this is one coherent discipline viewed from different angles, not three separate tactics.
+
+## Related
+
+- [Answer Engine Optimization (AEO)](/docs/8-search-ai-visibility/answer-engine-optimization-aeo/featured-snippets/)
+- [Generative Engine Optimization (GEO)](/docs/8-search-ai-visibility/generative-engine-optimization-geo/citation-optimization/)
+- [Retrieval-Augmented Generation (RAG)](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/)

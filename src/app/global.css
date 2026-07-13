@@ -568,3 +568,20 @@ a.kn-stat-tile-link:hover {
     gap: 0.4rem;
   }
 }
+
+/* fumadocs-ui's Card component always wraps its `icon` prop in a shadowed,
+   bordered, rounded badge - right for a small vector glyph, wrong for the
+   folder.png bitmap icon used on non-Knowledge-Base collection cards.
+   Scoped to that specific image so any future real Lucide icon on a Card
+   elsewhere keeps its normal badge treatment. */
+div.not-prose:has(> img.folder-card-icon) {
+  box-shadow: none !important;
+  border: none !important;
+  background: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+img.folder-card-icon {
+  border-radius: 0 !important;
+}

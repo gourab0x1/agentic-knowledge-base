@@ -2,6 +2,15 @@
   "title": "Operations & Technology",
   "icon": "Settings",
   "pages": [
-    "index"
-  ]
+    "index",
+    "marketing-automation",
+    "crm",
+    "martech",
+    "marketing-ops",
+    "revops",
+    "sales-ops",
+    "developer-marketing",
+    "integrations"
+  ],
+  "root": true
 }

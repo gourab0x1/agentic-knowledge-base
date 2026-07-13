@@ -1,0 +1,9 @@
+{
+  "title": "Messaging",
+  "pages": [
+    "index",
+    "messaging-hierarchy",
+    "message-testing",
+    "messaging-patterns"
+  ]
+}

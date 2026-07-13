@@ -2,6 +2,16 @@
   "title": "Channels & Distribution",
   "icon": "Share2",
   "pages": [
-    "index"
-  ]
+    "index",
+    "social-media",
+    "email-marketing",
+    "community",
+    "events-webinars",
+    "video-media",
+    "influencer-partnerships",
+    "pr-relations",
+    "newsletters",
+    "lifecycle"
+  ],
+  "root": true
 }

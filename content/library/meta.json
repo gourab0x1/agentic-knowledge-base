@@ -1,0 +1,22 @@
+{
+  "title": "Library",
+  "icon": "Library",
+  "pages": [
+    "index",
+    "frameworks",
+    "cheat-sheets",
+    "checklists",
+    "worksheets",
+    "swipe-files",
+    "sops",
+    "decision-trees",
+    "canvases",
+    "matrices",
+    "mind-maps",
+    "infographics",
+    "downloads",
+    "assets",
+    "prompt-packs",
+    "reference-cards"
+  ]
+}

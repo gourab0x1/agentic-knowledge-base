@@ -19,6 +19,15 @@ import {
   ChartColumn,
   Palette,
   Library,
+  PenLine,
+  ClipboardList,
+  LayoutTemplate,
+  Briefcase,
+  Star,
+  BookOpenCheck,
+  FlaskConical,
+  FolderOpenDot,
+  SpellCheck,
   type LucideIcon,
 } from 'lucide-react';
 import { LogoMark } from '@/components/logo';
@@ -38,9 +47,9 @@ const pillars: Pillar[] = [
   {
     slug: '1-marketing-foundations',
     title: 'Marketing Foundations',
-    description: 'The core concepts, frameworks, and vocabulary that every other pillar builds on.',
-    topicAreas: 3,
-    live: false,
+    description: 'The core concepts, frameworks, and vocabulary that every other domain builds on.',
+    topicAreas: 7,
+    live: true,
     icon: BookOpen,
   },
   {
@@ -92,28 +101,20 @@ const pillars: Pillar[] = [
     icon: Share2,
   },
   {
-    slug: '8-seo-search-discovery',
-    title: 'SEO & Search Discovery',
-    description: 'Traditional and AI-era search visibility - from crawl budget to knowledge graph presence.',
-    topicAreas: 10,
+    slug: '8-search-ai-visibility',
+    title: 'Search & AI Visibility',
+    description: 'Traditional and AI-era search visibility - from crawl budget to knowledge graph presence to GEO/AEO.',
+    topicAreas: 6,
     live: true,
     icon: Search,
   },
   {
-    slug: '9-ai-intelligent-marketing',
-    title: 'AI & Intelligent Marketing',
+    slug: '9-ai-augmented-marketing',
+    title: 'AI-Augmented Marketing',
     description: 'The technical foundations of LLMs, agents, and retrieval - for marketers building with AI, not just prompting it.',
-    topicAreas: 8,
-    live: true,
-    icon: Bot,
-  },
-  {
-    slug: '10-search-intelligence',
-    title: 'Search Intelligence (AEO/GEO)',
-    description: 'Getting cited and recommended by ChatGPT, Claude, Gemini, and Perplexity - the newest, fastest-moving pillar here.',
     topicAreas: 4,
     live: true,
-    icon: Sparkles,
+    icon: Bot,
   },
   {
     slug: '11-product-revenue',
@@ -163,35 +164,49 @@ const pillars: Pillar[] = [
     live: false,
     icon: Palette,
   },
-  {
-    slug: '17-resources-reference',
-    title: 'Resources & Reference',
-    description: 'Templates, playbooks, benchmarks, and definitions - the reusable reference layer across every pillar.',
-    topicAreas: 11,
-    live: false,
-    icon: Library,
-  },
+];
+
+interface Collection {
+  href: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+}
+
+const collections: Collection[] = [
+  { href: '/docs', title: 'Knowledge Base', description: 'Reference documentation, organized by domain.', icon: BookOpen },
+  { href: '/essays', title: 'Essays', description: 'Long-form, opinionated writing on marketing, search, and AI.', icon: PenLine },
+  { href: '/playbooks', title: 'Playbooks', description: 'Sequenced, step-by-step execution guides.', icon: ClipboardList },
+  { href: '/templates', title: 'Templates', description: 'Fill-in-the-blank briefs, canvases, and documents.', icon: LayoutTemplate },
+  { href: '/ai-skills', title: 'AI Skills', description: 'Claude Skills, Cursor Rules, prompts, and agent workflows.', icon: Bot },
+  { href: '/case-studies', title: 'Case Studies', description: 'Concepts and playbooks shown actually happening.', icon: Briefcase },
+  { href: '/reviews', title: 'Reviews & Comparisons', description: 'Tool rankings, comparisons, and buyer’s guides.', icon: Star },
+  { href: '/book-notes', title: 'Book Notes', description: 'Summaries, takeaways, and reading order for external books.', icon: BookOpenCheck },
+  { href: '/library', title: 'Library', description: 'Cheat sheets, swipe files, canvases, and reference-grade assets.', icon: Library },
+  { href: '/research', title: 'Research', description: 'Original, methodology-transparent findings and benchmarks.', icon: FlaskConical },
+  { href: '/directory', title: 'Directory', description: 'A catalog of marketing and AI tools, communities, and experts.', icon: FolderOpenDot },
+  { href: '/glossary', title: 'Glossary', description: 'The fastest path from an unfamiliar term to its definition.', icon: SpellCheck },
 ];
 
 const quickstarts = [
   {
-    label: 'SEO & Search Discovery',
-    description: 'Technical, semantic, entity & programmatic SEO',
-    href: '/docs/8-seo-search-discovery/seo-fundamentals',
+    label: 'Marketing Foundations',
+    description: 'Start here - vocabulary, frameworks, and mental models',
+    href: '/docs/1-marketing-foundations',
   },
   {
-    label: 'AI & Intelligent Marketing',
+    label: 'Search & AI Visibility',
+    description: 'Technical, semantic, entity SEO, AEO, and GEO',
+    href: '/docs/8-search-ai-visibility',
+  },
+  {
+    label: 'AI-Augmented Marketing',
     description: 'LLMs, agents, RAG, and automation',
-    href: '/docs/9-ai-intelligent-marketing/ai-fundamentals',
-  },
-  {
-    label: 'Search Intelligence',
-    description: 'Answer & generative engine optimization',
-    href: '/docs/10-search-intelligence/aeo',
+    href: '/docs/9-ai-augmented-marketing',
   },
   {
     label: 'Browse the full library',
-    description: 'All 17 pillars, organized by knowledge domain',
+    description: 'All fifteen domains, organized by knowledge subject',
     href: '/docs',
   },
 ];
@@ -234,17 +249,21 @@ export default function HomePage() {
                 cross-linked by design so you always know what to read next.
               </p>
               <div className="kn-hero-actions">
-                <Link className="kn-btn kn-btn-primary" href="/docs/8-seo-search-discovery/seo-fundamentals">
-                  Start with SEO Fundamentals
+                <Link className="kn-btn kn-btn-primary" href="/docs/1-marketing-foundations">
+                  Start with Marketing Foundations
                 </Link>
-                <Link className="kn-btn kn-btn-secondary" href="/docs/9-ai-intelligent-marketing/ai-fundamentals">
+                <Link className="kn-btn kn-btn-secondary" href="/docs/9-ai-augmented-marketing">
                   Explore AI &amp; Agents
                 </Link>
               </div>
               <div className="kn-stats">
                 <div>
-                  <div className="kn-stat-number">17</div>
-                  <div className="kn-stat-label">Pillars</div>
+                  <div className="kn-stat-number">15</div>
+                  <div className="kn-stat-label">Domains</div>
+                </div>
+                <div>
+                  <div className="kn-stat-number">12</div>
+                  <div className="kn-stat-label">Collections</div>
                 </div>
                 <div>
                   <div className="kn-stat-number">{totalPlanned}</div>
@@ -267,6 +286,26 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="py-12 border-t border-fd-border">
+          <h2 className="kn-section-heading">Every collection</h2>
+          <p className="text-sm text-fd-muted-foreground mb-6 max-w-2xl">
+            Knowledge Base is the deep, browsable reference layer. Everything else here is a
+            separate, independent collection with its own kind of content and its own way of
+            being browsed.
+          </p>
+          <div className="kn-pillar-grid">
+            {collections.map((collection) => (
+              <Link key={collection.href} className="kn-pillar-card" href={collection.href}>
+                <span className="kn-pillar-icon">
+                  <collection.icon />
+                </span>
+                <span className="kn-pillar-name">{collection.title}</span>
+                <p className="kn-pillar-desc">{collection.description}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section className="py-12">
           <h2 className="kn-section-heading">Most Popular Knowledge Bases 🔥</h2>
           <div className="kn-quickstart-grid">
@@ -280,11 +319,11 @@ export default function HomePage() {
         </section>
 
         <section className="py-12 border-t border-fd-border">
-          <h2 className="kn-section-heading">Every pillar</h2>
+          <h2 className="kn-section-heading">Every domain in Knowledge Base</h2>
           <p className="text-sm text-fd-muted-foreground mb-6 max-w-2xl">
-            The library is organized by knowledge domain, not by service line. SEO &amp; Search Discovery, AI
-            &amp; Intelligent Marketing, and Search Intelligence have full topic coverage today - the rest
-            are scoped and being built out pillar by pillar.
+            Knowledge Base is organized by knowledge domain, not by service line. Marketing
+            Foundations, Search &amp; AI Visibility, and AI-Augmented Marketing have real published
+            coverage today - the rest are scoped and being built out domain by domain.
           </p>
           <div className="kn-pillar-grid">
             {pillars.map((pillar) => (

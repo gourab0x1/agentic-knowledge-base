@@ -2,6 +2,12 @@
   "title": "Demand Generation & Growth",
   "icon": "TrendingUp",
   "pages": [
-    "index"
-  ]
+    "index",
+    "demand-gen",
+    "lead-generation",
+    "growth-marketing",
+    "growth-loops",
+    "revenue-marketing"
+  ],
+  "root": true
 }

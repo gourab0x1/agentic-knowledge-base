@@ -1,0 +1,8 @@
+{
+  "title": "Web Performance",
+  "pages": [
+    "index",
+    "core-web-vitals",
+    "load-time-optimization"
+  ]
+}

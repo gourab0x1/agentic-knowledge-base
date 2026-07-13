@@ -1,0 +1,12 @@
+{
+  "title": "AI-Augmented Marketing",
+  "icon": "Sparkles",
+  "root": true,
+  "pages": [
+    "index",
+    "ai-fundamentals-for-marketers",
+    "prompting-context",
+    "ai-agents-agentic-workflows",
+    "ai-driven-automation"
+  ]
+}

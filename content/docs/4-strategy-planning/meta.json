@@ -2,6 +2,11 @@
   "title": "Strategy & Planning",
   "icon": "Compass",
   "pages": [
-    "index"
-  ]
+    "index",
+    "go-to-market",
+    "product-strategy",
+    "pricing-strategy",
+    "market-expansion"
+  ],
+  "root": true
 }

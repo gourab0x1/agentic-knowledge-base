@@ -1,0 +1,37 @@
+---
+title: Information Retrieval
+description: The retrieval systems (vector search, ranking) underneath both RAG and AI search engines.
+kind: Concept
+genre: Reference
+domain: Search & AI Visibility
+subdomain: Semantic & Entity Understanding
+topic: Information Retrieval & RAG
+subtopic: Embeddings & Vector Search
+difficulty: Advanced
+priority: Core
+status: Published
+coverage: Already Created
+---
+
+Information retrieval (IR) is the discipline of finding the most relevant documents or passages from a large collection in response to a query. It predates AI by decades - classic search engines are IR systems - but modern **semantic** retrieval, built on vector embeddings, is what powers both [RAG](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/) and AI search products.
+
+## Keyword vs. semantic retrieval
+
+- **Keyword (lexical) retrieval** matches literal terms between query and document (the approach behind classic search indexes like BM25). Fast and precise for exact matches, but misses conceptually related content that doesn't share vocabulary.
+- **Semantic (vector) retrieval** converts text into numerical **embeddings** - vectors that place semantically similar content close together in a high-dimensional space - and retrieves by proximity rather than literal word overlap. This is why a query about "cutting customer churn" can retrieve a passage about "improving retention" even without shared keywords.
+
+Most production systems use **hybrid retrieval**, combining both approaches, because each catches cases the other misses.
+
+## Why marketers need to understand this
+
+If AI systems retrieve your content by semantic similarity rather than exact keyword match, traditional keyword-density thinking stops being the lever that matters. What matters instead is whether your content's *meaning* is clearly and distinctly expressed - which is the same underlying discipline as [Semantic SEO](/docs/8-search-ai-visibility/semantic-seo/topic-modeling-and-search-intent/), applied to a different retrieval mechanism.
+
+## Ranking after retrieval
+
+Retrieval returns a candidate set; a separate **ranking** step (often another, smaller model) reorders that set by relevance before it's used. This two-stage pattern - broad, fast retrieval followed by precise ranking - is common across both search engines and RAG pipelines.
+
+## Related
+
+- [Retrieval-Augmented Generation (RAG)](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/)
+- [Semantic SEO](/docs/8-search-ai-visibility/semantic-seo/topic-modeling-and-search-intent/)
+- [AI Search](/docs/8-search-ai-visibility/generative-engine-optimization-geo/ai-search-overview/)

@@ -1,0 +1,22 @@
+{
+  "title": "Directory",
+  "icon": "FolderOpenDot",
+  "pages": [
+    "index",
+    "marketing-tools",
+    "ai-tools",
+    "seo-tools",
+    "communities",
+    "agencies",
+    "courses",
+    "podcasts",
+    "newsletters",
+    "youtube-channels",
+    "conferences",
+    "experts",
+    "apis",
+    "companies",
+    "datasets",
+    "resources"
+  ]
+}

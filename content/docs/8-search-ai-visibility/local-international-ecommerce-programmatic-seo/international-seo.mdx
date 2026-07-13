@@ -1,0 +1,46 @@
+---
+title: International SEO
+description: hreflang, localization, and multi-region site architecture for global search visibility.
+kind: Concept
+genre: Reference
+domain: Search & AI Visibility
+subdomain: Specialized Contexts
+topic: Local, International, Ecommerce & Programmatic SEO
+subtopic: International SEO
+difficulty: Intermediate
+priority: Core
+status: Published
+coverage: Already Created
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+
+International SEO ensures the right language and regional version of a site is served to the right audience in search results - a structural problem, not a translation problem.
+
+## URL structure options
+
+| Structure | Example | Tradeoff |
+|---|---|---|
+| **ccTLD** | example.de | Strongest geo-targeting signal; highest maintenance overhead. |
+| **Subdomain** | de.example.com | Clear separation; can be treated as a distinct property in some tools. |
+| **Subdirectory** | example.com/de/ | Consolidates domain authority; simplest to maintain. |
+
+Most sites without a dedicated international team should default to subdirectories - they inherit the root domain's authority instead of starting from zero.
+
+## hreflang
+
+The `hreflang` attribute tells search engines which language/region version of a page to show a given searcher. Implementation must be **bidirectional and self-referencing** - every page in a set must list itself and every alternate, or the tags are ignored.
+
+<Callout type="warn">
+The most common hreflang failure is one-directional tagging: page A references page B, but page B doesn't reference page A back. Search engines treat this as invalid and fall back to default signals.
+</Callout>
+
+## Beyond translation
+
+Localization also covers currency, date formats, cultural references, and - critically - keyword research done natively in the target language rather than translated from the source market, since search intent and phrasing rarely map 1:1 across languages.
+
+## Related
+
+- [Technical SEO](/docs/8-search-ai-visibility/technical-health-structured-data/technical-seo/)
+- [Local SEO](/docs/8-search-ai-visibility/local-international-ecommerce-programmatic-seo/local-seo/)

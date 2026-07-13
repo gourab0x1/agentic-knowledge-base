@@ -1,30 +1,30 @@
 /**
- * Reads the same raw `essays` collection `essays-source.ts` uses for
- * rendering - no changes to the collection definition, no migration.
- * Rendering keeps using essays-source.ts directly; this is a separate,
- * parallel read path that exists only for the registry.
+ * Reads the `essaysSource` loader-based tree that `essays-source.ts` uses
+ * for rendering - Essays is folder/category-based like every other
+ * collection now, so this mirrors docs.adapter.ts exactly.
  */
 
-import { essays as essayEntries } from 'collections/server';
+import { essaysSource } from '@/lib/essays-source';
+import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import { docsRoute } from '@/lib/shared';
 import { toPublicPath, rewriteInternalLinks } from '../url-resolver';
 import type { ContentEntry, ContentProvider } from '../types';
 
 async function getEntries(): Promise<ContentEntry[]> {
+  const tree = essaysSource.getPageTree();
+
   return Promise.all(
-    essayEntries.map(async (entry) => {
-      const slug = entry.info.path.replace(/\.mdx$/, '');
+    essaysSource.getPages().map(async (page) => {
+      const breadcrumbs = getBreadcrumbItems(page.url, tree)
+        .map((item) => (typeof item.name === 'string' ? item.name : String(item.name)));
 
       return {
-        id: slug,
-        url: toPublicPath(`/essays/${slug}`),
-        title: entry.title,
-        description: entry.description,
-        content: rewriteInternalLinks(await entry.getText('processed'), docsRoute),
-        breadcrumbs: ['Essays'],
-        metadata: {
-          publishedAt: entry.date,
-        },
+        id: page.url,
+        url: toPublicPath(page.url),
+        title: page.data.title,
+        description: page.data.description,
+        content: rewriteInternalLinks(await page.data.getText('processed'), docsRoute),
+        breadcrumbs: breadcrumbs.length > 0 ? breadcrumbs : undefined,
       };
     }),
   );

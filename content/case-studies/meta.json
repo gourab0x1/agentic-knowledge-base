@@ -1,0 +1,22 @@
+{
+  "title": "Case Studies",
+  "icon": "Briefcase",
+  "pages": [
+    "index",
+    "seo",
+    "geo",
+    "ai-seo",
+    "saas",
+    "enterprise",
+    "startup",
+    "ecommerce",
+    "b2b",
+    "b2c",
+    "branding",
+    "content",
+    "product-marketing",
+    "automation",
+    "growth",
+    "experiments"
+  ]
+}

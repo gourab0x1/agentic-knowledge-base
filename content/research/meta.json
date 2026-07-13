@@ -1,0 +1,22 @@
+{
+  "title": "Research",
+  "icon": "FlaskConical",
+  "pages": [
+    "index",
+    "original-research",
+    "industry-reports",
+    "market-maps",
+    "benchmarks",
+    "surveys",
+    "experiments",
+    "ai-research",
+    "search-research",
+    "consumer-research",
+    "competitive-reports",
+    "trend-reports",
+    "datasets",
+    "whitepapers",
+    "publications",
+    "annual-reports"
+  ]
+}

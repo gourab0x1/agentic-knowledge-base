@@ -1,0 +1,22 @@
+{
+  "title": "Book Notes",
+  "icon": "BookOpenCheck",
+  "pages": [
+    "index",
+    "marketing-books",
+    "ai-books",
+    "psychology-books",
+    "product-books",
+    "sales-books",
+    "startup-books",
+    "leadership-books",
+    "business-books",
+    "reading-lists",
+    "book-reviews",
+    "book-summaries",
+    "key-takeaways",
+    "quotes",
+    "concepts",
+    "reading-order"
+  ]
+}

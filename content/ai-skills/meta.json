@@ -1,0 +1,22 @@
+{
+  "title": "AI Skills",
+  "icon": "Bot",
+  "pages": [
+    "index",
+    "claude-skills",
+    "cursor-rules",
+    "system-prompts",
+    "prompt-packs",
+    "context-packs",
+    "ai-agents",
+    "agent-workflows",
+    "mcp-servers",
+    "n8n",
+    "langgraph",
+    "openai",
+    "anthropic",
+    "gemini",
+    "local-ai",
+    "automation-recipes"
+  ]
+}
