@@ -4,6 +4,9 @@ import { Inter, Manrope } from 'next/font/google';
 import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/site-header';
 import { buildSiteJsonLd, toJsonLdScript } from '@/lib/json-ld';
+import { GoogleTagManager } from '@next/third-parties/google';
+
+const GTM_ID = 'GTM-WBKRHNQN';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -38,6 +41,15 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="flex flex-col min-h-screen">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+        <GoogleTagManager gtmId={GTM_ID} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(siteJsonLd) }} />
         <RootProvider search={{ options: { api: '/resources/api/search' } }}>
           <SiteHeader />
