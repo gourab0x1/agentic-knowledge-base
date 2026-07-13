@@ -50,17 +50,29 @@ The practical consequence is that a page can rank well in traditional search whi
 
 A handful of ideas do most of the explanatory work here, and they are worth defining precisely rather than gesturing at.
 
-**Entities.** An entity is a specific, named thing (a company, a product, a person, a concept) that a system can recognize and disambiguate from other things with similar names. AI systems, like modern search engines before them, reason in terms of entities rather than strings of text. A page that clearly and consistently identifies what it is about, using the same name and the same attributes every time, is easier for a system to resolve confidently. See [Entity SEO](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/entity-disambiguation/) for the mechanics of this.
+### Entities
 
-**Embeddings and semantic retrieval.** An embedding model converts a piece of text into a vector, a list of numbers positioned in a high-dimensional space such that texts with similar meaning end up near each other, regardless of whether they share the same words. This is what lets a query like "how much does it cost to acquire a customer" retrieve a passage that says "customer acquisition cost" without an exact keyword match. See [Information Retrieval](/docs/8-search-ai-visibility/information-retrieval-rag/embeddings-and-vector-search/).
+An entity is a specific, named thing (a company, a product, a person, a concept) that a system can recognize and disambiguate from other things with similar names. AI systems, like modern search engines before them, reason in terms of entities rather than strings of text. A page that clearly and consistently identifies what it is about, using the same name and the same attributes every time, is easier for a system to resolve confidently. See [Entity SEO](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/entity-disambiguation/) for the mechanics of this.
 
-**Retrieval-Augmented Generation (RAG).** Most AI products that answer questions from current or proprietary information use some form of RAG: retrieve the most relevant passages for a query, then hand them to a language model as context and ask it to generate an answer grounded in that material rather than in memory alone. RAG is the mechanical reason a passage's quality and self-containedness matter so much. If the retrieval step cannot find a clean passage, the generation step has nothing good to work from. See [Retrieval-Augmented Generation (RAG)](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/).
+### Embeddings and Semantic Retrieval
 
-**Structured data.** Markup such as Schema.org's `Organization`, `Product`, `FAQPage`, and `HowTo` types gives a system an explicit, machine-readable statement of what a page is and what it claims, rather than leaving that to inference from prose. It does not replace good writing, but it reduces the ambiguity a retrieval or generation system has to resolve on its own. See [Structured Data](/docs/8-search-ai-visibility/technical-health-structured-data/structured-data-schema-markup/).
+An embedding model converts a piece of text into a vector, a list of numbers positioned in a high-dimensional space such that texts with similar meaning end up near each other, regardless of whether they share the same words. This is what lets a query like "how much does it cost to acquire a customer" retrieve a passage that says "customer acquisition cost" without an exact keyword match. See [Information Retrieval](/docs/8-search-ai-visibility/information-retrieval-rag/embeddings-and-vector-search/).
 
-**Knowledge graphs.** A knowledge graph connects entities to each other and to verified facts (a company to its founders, a product to its category, a person to their employer). Systems that maintain or consult a knowledge graph, including Google's, use it to corroborate and disambiguate claims made elsewhere on the web. Consistent entity information across a site and across the web strengthens a brand's presence in this graph. See [Knowledge Graphs](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/knowledge-panel-presence/).
+### Retrieval-Augmented Generation (RAG)
 
-**AEO versus GEO.** These are frequently used interchangeably, but they target different moments. AEO is about being extracted as a direct, narrow answer, the kind of thing that fills a featured snippet or a voice assistant's spoken response: one clear fact or definition, cleanly stated. GEO is broader: earning citation and recommendation inside a longer, synthesized answer that draws on multiple sources to address a more open-ended question. A page can be strong at one and weak at the other. A crisp glossary-style definition is well suited to AEO. A thorough, well-organized explainer that covers a topic from several angles is what GEO tends to reward.
+Most AI products that answer questions from current or proprietary information use some form of RAG: retrieve the most relevant passages for a query, then hand them to a language model as context and ask it to generate an answer grounded in that material rather than in memory alone. RAG is the mechanical reason a passage's quality and self-containedness matter so much. If the retrieval step cannot find a clean passage, the generation step has nothing good to work from. See [Retrieval-Augmented Generation (RAG)](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/).
+
+### Structured Data
+
+Markup such as Schema.org's `Organization`, `Product`, `FAQPage`, and `HowTo` types gives a system an explicit, machine-readable statement of what a page is and what it claims, rather than leaving that to inference from prose. It does not replace good writing, but it reduces the ambiguity a retrieval or generation system has to resolve on its own. See [Structured Data](/docs/8-search-ai-visibility/technical-health-structured-data/structured-data-schema-markup/).
+
+### Knowledge Graphs
+
+A knowledge graph connects entities to each other and to verified facts (a company to its founders, a product to its category, a person to their employer). Systems that maintain or consult a knowledge graph, including Google's, use it to corroborate and disambiguate claims made elsewhere on the web. Consistent entity information across a site and across the web strengthens a brand's presence in this graph. See [Knowledge Graphs](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/knowledge-panel-presence/).
+
+### AEO Versus GEO
+
+These are frequently used interchangeably, but they target different moments. AEO is about being extracted as a direct, narrow answer, the kind of thing that fills a featured snippet or a voice assistant's spoken response: one clear fact or definition, cleanly stated. GEO is broader: earning citation and recommendation inside a longer, synthesized answer that draws on multiple sources to address a more open-ended question. A page can be strong at one and weak at the other. A crisp glossary-style definition is well suited to AEO. A thorough, well-organized explainer that covers a topic from several angles is what GEO tends to reward.
 
 None of this replaces [Technical SEO](/docs/8-search-ai-visibility/technical-health-structured-data/technical-seo/). If a page cannot be crawled, rendered, or accessed, it cannot be embedded, retrieved, or cited, regardless of how well the prose is written. AI SEO sits on top of technical SEO, not in place of it.
 
@@ -68,11 +80,17 @@ None of this replaces [Technical SEO](/docs/8-search-ai-visibility/technical-hea
 
 The clearest way to reason about AI SEO is as three gates a piece of content has to pass through in order, each with its own failure mode.
 
-**Gate one: findable.** The content has to be crawlable and accessible, whether to a search engine's crawler, an AI product's own crawler (OpenAI's GPTBot, for example), or a search index that an AI product queries live, such as Bing's index, which powers parts of ChatGPT's search feature. Content blocked by `robots.txt`, hidden behind client-side rendering a crawler cannot execute, or gated behind a login, fails at this gate regardless of quality.
+### Gate One: Findable
 
-**Gate two: retrievable.** Even fully accessible content has to be split into passages that match how people actually phrase questions, at the semantic level, not just the keyword level. Content that only makes sense as a whole, with no self-contained section, is technically indexed but practically unretrievable for most specific questions.
+The content has to be crawlable and accessible, whether to a search engine's crawler, an AI product's own crawler (OpenAI's GPTBot, for example), or a search index that an AI product queries live, such as Bing's index, which powers parts of ChatGPT's search feature. Content blocked by `robots.txt`, hidden behind client-side rendering a crawler cannot execute, or gated behind a login, fails at this gate regardless of quality.
 
-**Gate three: quotable.** A retrieved passage still has to be something a system is willing to lift and cite: factually clear, appropriately hedged where the underlying fact is uncertain, attributed to a real and identifiable source, and free of the kind of vague or promotional language that reads as unreliable rather than authoritative.
+### Gate Two: Retrievable
+
+Even fully accessible content has to be split into passages that match how people actually phrase questions, at the semantic level, not just the keyword level. Content that only makes sense as a whole, with no self-contained section, is technically indexed but practically unretrievable for most specific questions.
+
+### Gate Three: Quotable
+
+A retrieved passage still has to be something a system is willing to lift and cite: factually clear, appropriately hedged where the underlying fact is uncertain, attributed to a real and identifiable source, and free of the kind of vague or promotional language that reads as unreliable rather than authoritative.
 
 <Callout type="info">
 Most AI SEO problems are a failure at exactly one of these three gates, and the fix is different for each. A findability problem is a crawling and rendering fix. A retrievability problem is a content-structure fix. A quotability problem is a writing fix. Diagnosing which gate is failing before making changes saves a lot of wasted effort.

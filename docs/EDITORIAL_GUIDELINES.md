@@ -412,10 +412,56 @@ human-written content - there is no lower bar for either.
 
 # 11. SEO Rules
 
-**Heading hierarchy:** the title is the article's only H1-equivalent, set
-once, in the frontmatter - never duplicated as an in-body heading. Body
-sections use H2; a section needing subdivision uses H3. Never skip a
-level.
+**Heading hierarchy:** headings represent the article's actual conceptual
+structure, not visual formatting. A heading exists because a distinct
+idea exists at that level in the piece, never because a paragraph needed
+to stand out on the page. The title is the article's only H1-equivalent,
+set once, in the frontmatter - never duplicated as an in-body heading.
+**H2 marks each major section of the piece.** Never skip a level (an H2
+followed directly by an H4, with no H3 between, is never acceptable).
+
+**The test for when an H2 section needs H3s underneath it is objective,
+not a judgment call:** whenever an H2 section contains three or more
+distinct concepts, components, principles, comparisons, definitions,
+implementation considerations, or named ideas that a reader could
+reasonably want to navigate to independently, each of those items
+becomes its own real H3 heading. Count the distinct addressable ideas
+inside the section - three or more means each one gets a heading.
+
+**A bold-prefixed paragraph label is never an acceptable substitute for
+a real heading**, no matter how clean it looks on the page. This is not
+acceptable:
+
+*"**Entities.** An entity is a specific, named thing..."*
+
+*"**Knowledge Graphs.** A knowledge graph connects entities..."*
+
+Each bolded label here is functioning as a heading without being one.
+The same content must instead use real headings - `### Entities`,
+`### Knowledge Graphs` - with the bold lead-in removed entirely, since
+the heading now carries that role.
+
+**This rule does not apply to sequential material.** Numbered
+implementation steps, procedures meant to be followed in order, tightly
+coupled walkthroughs where one step only makes sense after the last, and
+passages of continuously flowing prose are not artificially chopped into
+H3 headings just to satisfy this rule. The test is always whether a
+reader would reasonably want to jump directly to one piece independent
+of the others - if the material is meant to be read in sequence rather
+than addressed piece by piece, it stays as prose or a numbered sequence.
+
+**Why this matters:** correct heading hierarchy is what makes a section
+readable at a glance, usable by a reader relying on assistive technology
+that navigates a page by its headings rather than by scrolling, and
+addressable by a direct link to one specific idea rather than an entire
+section. It is also what makes the piece legible to search engines and
+to AI systems that rely on document structure to understand what a page
+actually contains and to extract one part of it cleanly. A meaningful,
+well-organized table of contents is a byproduct of getting all of this
+right, not the goal of it - the goal is that the document's visible
+structure honestly reflects the structure of the ideas inside it. This
+rule holds regardless of whatever specific documentation platform
+renders the piece, now or in the future.
 
 **Titles** are specific and front-loaded with the actual term, never
 vague or clever - a title should work equally well as a search result and
@@ -531,7 +577,17 @@ Every piece must pass all of the following before publication:
       smoothed over (Section 10)
 - [ ] Title and description are specific, not generic or clickbait
       (Section 11)
-- [ ] Heading hierarchy has no skipped levels (Section 11)
+- [ ] Heading hierarchy reflects the article's actual conceptual
+      structure, not visual formatting, with no skipped levels
+      (Section 11)
+- [ ] No bold-prefixed paragraph label is used where a real heading is
+      appropriate - every H2 section with three or more distinct,
+      independently navigable concepts, components, principles,
+      comparisons, definitions, or implementation considerations has a
+      real H3 for each one (Section 11)
+- [ ] Every substantial conceptual section produces a meaningful,
+      independently addressable heading - sequential steps and
+      continuously flowing prose are correctly left unsplit (Section 11)
 - [ ] Entities are named directly, never left to a pronoun to resolve
       (Section 11)
 - [ ] At least one passage passes the "stands alone out of context" test
