@@ -29,15 +29,15 @@ export function CollectionSwitcher({ options }: { options: CollectionOption[] })
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        className="flex min-w-0 max-w-full items-center gap-2 rounded-lg px-2.5 py-1.5 border bg-fd-secondary/50 text-start text-fd-secondary-foreground transition-colors hover:bg-fd-accent data-open:bg-fd-accent data-open:text-fd-accent-foreground"
+        className="flex min-w-0 max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 border bg-fd-muted text-start text-fd-muted-foreground transition-colors hover:bg-fd-accent data-open:bg-fd-accent data-open:text-fd-accent-foreground"
       >
-        <span className="size-4 shrink-0 text-fd-muted-foreground [&_svg]:size-4">
+        <span className="size-3.5 shrink-0 [&_svg]:size-3.5">
           {selected?.icon}
         </span>
-        <span className="min-w-0 flex-1 truncate whitespace-nowrap text-sm font-medium">
+        <span className="min-w-0 flex-1 truncate whitespace-nowrap text-xs font-normal">
           {selected?.title ?? 'Browse'}
         </span>
-        <ChevronsUpDown className="shrink-0 ms-0.5 size-3.5 text-fd-muted-foreground" />
+        <ChevronsUpDown className="shrink-0 ms-0.5 size-3 text-fd-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -56,7 +56,7 @@ export function CollectionSwitcher({ options }: { options: CollectionOption[] })
                 {item.icon}
               </span>
               <span className="flex-1">
-                <span className="block text-sm font-medium leading-none">{item.title}</span>
+                <span className="block text-[0.6875rem] font-medium leading-none">{item.title}</span>
                 {item.description ? (
                   <span className="block text-[0.8125rem] text-fd-muted-foreground mt-1">
                     {item.description}

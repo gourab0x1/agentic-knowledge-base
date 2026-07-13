@@ -582,6 +582,75 @@ div.not-prose:has(> img.folder-card-icon) {
   border-radius: 0 !important;
 }
 
+/* <SiteHeader> (src/components/site-header.tsx) is a fixed h-[3.75rem] bar
+   that sits above every layout on the site. Fumadocs' own --fd-banner-height
+   variable exists exactly for "reserve room for something above the docs
+   layout" - reusing it here makes DocsLayout's internal row math (its
+   mobile sub-header's sticky offset, etc.) account for our bar instead of
+   sitting underneath it. Keep this in sync with SiteHeader's own h-* class -
+   there's no shared constant between Tailwind classes and plain CSS here. */
+:root {
+  --fd-banner-height: 3.75rem;
+}
+
+/* DocsLayout's grid container otherwise assumes it owns the full 100dvh,
+   which - now that SiteHeader takes real space above it in normal flow -
+   would make the sidebar taller than the visible viewport. ID selector
+   deliberately outranks the utility class that sets this. */
+#nd-docs-layout {
+  --fd-docs-height: calc(100dvh - 3.75rem);
+}
+
+/* HomeLayout (Home, Essays) renders its own sticky top-0 header with its
+   own logo/search/theme-toggle slots. SiteHeader now includes all of the
+   same functionality (search, theme toggle) itself, so this would just be
+   a second, mostly-empty bar stacked underneath - hide it outright rather
+   than trying to keep two headers in sync. */
+#nd-nav {
+  display: none;
+}
+
 img.folder-card-icon {
   border-radius: 0 !important;
+}
+
+/* Sidebar menu/submenu items (every Domain, Topic, Subtopic, and category
+   link) inherit their font-size from #nd-sidebar's own text-sm utility.
+   .wrap-anywhere is the class Fumadocs puts on every one of those links -
+   scoping to #nd-sidebar specifically (rather than a bare .wrap-anywhere)
+   keeps this from touching anything with that class outside the sidebar. */
+#nd-sidebar .wrap-anywhere {
+  font-size: 0.75rem;
+}
+
+/* The Knowledge Base domain switcher (Fumadocs' own built-in
+   SidebarTabsDropdown - not a component we own the source of) has two
+   text spots: the closed trigger (anchored via its distinctive
+   bg-fd-secondary/50 styling, unique to this trigger since our own
+   CollectionSwitcher trigger uses bg-fd-muted instead) and the open
+   popover list (anchored via the anchor-width arbitrary value, otherwise
+   unused elsewhere on the site). Both needed covering; the first fix only
+   caught the open list. */
+[class*="bg-fd-secondary/50"] p.text-sm,
+[class*="w-(--anchor-width)"] p.text-sm {
+  font-size: 0.6875rem;
+}
+
+/* Callout (used inline in article bodies, e.g. the AI SEO article) by
+   default shows a thin colored accent bar plus a small inline icon. Drop
+   the accent bar and give the icon real presence on the left instead. */
+[style*="--callout-color"] {
+  gap: 0.75rem;
+  padding-inline-start: 1rem;
+}
+
+[style*="--callout-color"] > div[role="none"] {
+  display: none;
+}
+
+[style*="--callout-color"] > svg {
+  width: 2rem;
+  height: 2rem;
+  align-self: center;
+  flex-shrink: 0;
 }

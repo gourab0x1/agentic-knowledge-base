@@ -211,9 +211,6 @@ const quickstarts = [
   },
 ];
 
-const totalPlanned = pillars.reduce((sum, p) => sum + p.topicAreas, 0);
-const totalLive = pillars.filter((p) => p.live).reduce((sum, p) => sum + p.topicAreas, 0);
-
 export default function HomePage() {
   return (
     <main className="flex-1">
@@ -244,39 +241,17 @@ export default function HomePage() {
                 The documentation layer for AI-native marketing
               </h1>
               <p className="kn-hero-subtitle">
-                A structured, interconnected knowledge base covering SEO, GEO, AEO, GTM, and AI agents - built
-                like developer documentation, not a blog. Every page is a node in a larger knowledge graph,
-                cross-linked by design so you always know what to read next.
+                Kynetiq Labs is home to thousands of deeply researched articles, frameworks, playbooks,
+                case studies, and essays covering every discipline of modern marketing. From first principles
+                to frontier AI. Built for marketers, founders, operators, and AI agents.
               </p>
               <div className="kn-hero-actions">
-                <Link className="kn-btn kn-btn-primary" href="/docs/1-marketing-foundations">
-                  Start with Marketing Foundations
+                <Link className="kn-btn kn-btn-primary" href="/docs">
+                  Start Exploring
                 </Link>
-                <Link className="kn-btn kn-btn-secondary" href="/docs/9-ai-augmented-marketing">
-                  Explore AI &amp; Agents
+                <Link className="kn-btn kn-btn-secondary" href="/subscribe">
+                  Subscribe
                 </Link>
-              </div>
-              <div className="kn-stats">
-                <div>
-                  <div className="kn-stat-number">15</div>
-                  <div className="kn-stat-label">Domains</div>
-                </div>
-                <div>
-                  <div className="kn-stat-number">12</div>
-                  <div className="kn-stat-label">Collections</div>
-                </div>
-                <div>
-                  <div className="kn-stat-number">{totalPlanned}</div>
-                  <div className="kn-stat-label">Topic areas planned</div>
-                </div>
-                <div>
-                  <div className="kn-stat-number">{totalLive}</div>
-                  <div className="kn-stat-label">Live today</div>
-                </div>
-                <div>
-                  <div className="kn-stat-number">100%</div>
-                  <div className="kn-stat-label">Free, forever</div>
-                </div>
               </div>
             </div>
             <div className="kn-hero-visual">

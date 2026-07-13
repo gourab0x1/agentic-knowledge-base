@@ -2,6 +2,7 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import { Inter, Manrope } from 'next/font/google';
 import type { Metadata } from 'next';
+import { SiteHeader } from '@/components/site-header';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,6 +36,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
     >
       <body className="flex flex-col min-h-screen">
         <RootProvider search={{ options: { api: '/resources/api/search' } }}>
+          <SiteHeader />
           {children}
         </RootProvider>
       </body>

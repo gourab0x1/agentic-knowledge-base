@@ -1,16 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Coffee, FileText, Bot } from 'lucide-react';
 
 function useCountUp(target: number, durationMs = 1400) {
   const [value, setValue] = useState(0);
-  const started = useRef(false);
 
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
+    setValue(0);
 
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',

@@ -1,0 +1,169 @@
+---
+title: "AI SEO"
+description: "How to make content findable, retrievable, and citable by AI-driven search systems, and why that requires different groundwork than ranking in traditional search."
+kind: Concept
+genre: Reference
+domain: "Search & AI Visibility"
+subdomain: "Answer & Generative Optimization"
+topic: "Generative Engine Optimization (GEO)"
+subtopic: "AI SEO"
+difficulty: Beginner
+priority: Core
+status: Published
+coverage: "Already Created"
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+AI SEO is the practice of making content findable, retrievable, and quotable by AI systems that answer questions directly, rather than only by traditional search engines that return a ranked list of links. It covers two overlapping disciplines, Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO), plus the technical and structural groundwork both depend on.
+
+The term causes confusion because it sounds like a rebrand of SEO for a new algorithm update. It is not. AI search systems retrieve and evaluate content through a genuinely different mechanism than a traditional search index, and that mechanism rewards different things than link authority and keyword matching. Understanding that mechanism, rather than treating "AI SEO" as a marketing label, is what actually helps a marketer, founder, or SEO professional make good decisions here.
+
+## Why AI SEO Matters
+
+A growing share of question-asking behavior no longer ends in a page of ten blue links. [Google's AI Overviews](https://blog.google/products/search/generative-ai-search/) place a synthesized answer above the organic results. [Perplexity](https://www.perplexity.ai/) is built entirely around synthesized, cited answers rather than a results list. ChatGPT's browsing and search mode, and Claude and Gemini's own web-connected modes, do the same thing: they retrieve current information from the web and generate a direct answer, citing some subset of what they found.
+
+This changes what "visibility" means. A page can be paraphrased or cited inside an AI-generated answer that the reader never clicks through from. That is not a failure of the page. It is a new, real form of exposure, similar in spirit to how ranking in a featured snippet mattered even when the searcher's question was fully answered on the results page itself. The practical question for anyone producing content professionally is no longer only "does this rank," but also "if an AI system were asked this question right now, would it find my page, trust it, and be able to lift a clean answer from it."
+
+There is a second reason this matters now rather than later. AI systems get information in two different ways, and they are easy to conflate. A model has **parametric knowledge**: whatever it learned during training, frozen at a training cutoff date. It also has, in products that support it, **retrieval**: the ability to search the live web or a document store at the moment of the question and read what it finds. Publishing a new page today does not change a model's parametric knowledge until some future training run includes it, if it ever does. It can, however, immediately become eligible for retrieval, which is why the retrieval path, not the training path, is where AI SEO work actually pays off in a timeframe a business can plan around.
+
+## How AI Search Differs From Traditional SEO
+
+Traditional search and AI-driven search both start with crawling and indexing, but everything after that diverges.
+
+A traditional search engine crawls pages, builds an index, and at query time ranks whole pages against a query using a mix of relevance signals, link authority, and page experience. The output is a list of page-level results. A person reads the list, picks one, and clicks through to the page.
+
+An AI search system also has to crawl or otherwise access content, but what happens next is different. Content gets broken into passages and converted into **embeddings**, numerical representations of meaning that let a system compare a query and a passage for semantic similarity rather than exact keyword overlap. At query time, the system retrieves the most relevant passages from across many sources, not the most relevant whole pages, and a language model synthesizes an answer from those passages, typically citing a handful of them. The output is a written answer, not a list, and the unit that got selected was a passage, not a page.
+
+| | Traditional Search | AI Search |
+|---|---|---|
+| Unit of retrieval | Whole page | Individual passage |
+| Matching mechanism | Keyword and link-based relevance | Semantic similarity (embeddings) plus extractability |
+| Output | Ranked list of links | Synthesized answer with some citations |
+| What "winning" looks like | Top-of-page ranking | Being retrieved and quoted accurately |
+| Freshness | Re-crawled and re-ranked continuously | Depends on whether the product does live retrieval for that query |
+| Failure mode for good content | Outranked by a stronger page | Retrieved but not selected, or never split into a quotable passage |
+
+The practical consequence is that a page can rank well in traditional search while being nearly invisible to AI retrieval, and vice versa. A page stuffed with long, context-dependent paragraphs might satisfy a human reader who reads start to finish, and still contain no single passage that stands on its own well enough to be lifted into a generated answer. A shorter, plainly-stated definition buried on page four of the traditional results can be exactly what gets embedded, retrieved, and quoted.
+
+## Core Concepts
+
+A handful of ideas do most of the explanatory work here, and they are worth defining precisely rather than gesturing at.
+
+**Entities.** An entity is a specific, named thing (a company, a product, a person, a concept) that a system can recognize and disambiguate from other things with similar names. AI systems, like modern search engines before them, reason in terms of entities rather than strings of text. A page that clearly and consistently identifies what it is about, using the same name and the same attributes every time, is easier for a system to resolve confidently. See [Entity SEO](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/entity-disambiguation/) for the mechanics of this.
+
+**Embeddings and semantic retrieval.** An embedding model converts a piece of text into a vector, a list of numbers positioned in a high-dimensional space such that texts with similar meaning end up near each other, regardless of whether they share the same words. This is what lets a query like "how much does it cost to acquire a customer" retrieve a passage that says "customer acquisition cost" without an exact keyword match. See [Information Retrieval](/docs/8-search-ai-visibility/information-retrieval-rag/embeddings-and-vector-search/).
+
+**Retrieval-Augmented Generation (RAG).** Most AI products that answer questions from current or proprietary information use some form of RAG: retrieve the most relevant passages for a query, then hand them to a language model as context and ask it to generate an answer grounded in that material rather than in memory alone. RAG is the mechanical reason a passage's quality and self-containedness matter so much. If the retrieval step cannot find a clean passage, the generation step has nothing good to work from. See [Retrieval-Augmented Generation (RAG)](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/).
+
+**Structured data.** Markup such as Schema.org's `Organization`, `Product`, `FAQPage`, and `HowTo` types gives a system an explicit, machine-readable statement of what a page is and what it claims, rather than leaving that to inference from prose. It does not replace good writing, but it reduces the ambiguity a retrieval or generation system has to resolve on its own. See [Structured Data](/docs/8-search-ai-visibility/technical-health-structured-data/structured-data-schema-markup/).
+
+**Knowledge graphs.** A knowledge graph connects entities to each other and to verified facts (a company to its founders, a product to its category, a person to their employer). Systems that maintain or consult a knowledge graph, including Google's, use it to corroborate and disambiguate claims made elsewhere on the web. Consistent entity information across a site and across the web strengthens a brand's presence in this graph. See [Knowledge Graphs](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/knowledge-panel-presence/).
+
+**AEO versus GEO.** These are frequently used interchangeably, but they target different moments. AEO is about being extracted as a direct, narrow answer, the kind of thing that fills a featured snippet or a voice assistant's spoken response: one clear fact or definition, cleanly stated. GEO is broader: earning citation and recommendation inside a longer, synthesized answer that draws on multiple sources to address a more open-ended question. A page can be strong at one and weak at the other. A crisp glossary-style definition is well suited to AEO. A thorough, well-organized explainer that covers a topic from several angles is what GEO tends to reward.
+
+None of this replaces [Technical SEO](/docs/8-search-ai-visibility/technical-health-structured-data/technical-seo/). If a page cannot be crawled, rendered, or accessed, it cannot be embedded, retrieved, or cited, regardless of how well the prose is written. AI SEO sits on top of technical SEO, not in place of it.
+
+## Mental Model
+
+The clearest way to reason about AI SEO is as three gates a piece of content has to pass through in order, each with its own failure mode.
+
+**Gate one: findable.** The content has to be crawlable and accessible, whether to a search engine's crawler, an AI product's own crawler (OpenAI's GPTBot, for example), or a search index that an AI product queries live, such as Bing's index, which powers parts of ChatGPT's search feature. Content blocked by `robots.txt`, hidden behind client-side rendering a crawler cannot execute, or gated behind a login, fails at this gate regardless of quality.
+
+**Gate two: retrievable.** Even fully accessible content has to be split into passages that match how people actually phrase questions, at the semantic level, not just the keyword level. Content that only makes sense as a whole, with no self-contained section, is technically indexed but practically unretrievable for most specific questions.
+
+**Gate three: quotable.** A retrieved passage still has to be something a system is willing to lift and cite: factually clear, appropriately hedged where the underlying fact is uncertain, attributed to a real and identifiable source, and free of the kind of vague or promotional language that reads as unreliable rather than authoritative.
+
+<Callout type="info">
+Most AI SEO problems are a failure at exactly one of these three gates, and the fix is different for each. A findability problem is a crawling and rendering fix. A retrievability problem is a content-structure fix. A quotability problem is a writing fix. Diagnosing which gate is failing before making changes saves a lot of wasted effort.
+</Callout>
+
+## Step-by-Step Implementation
+
+**1. Confirm accessibility.** Check `robots.txt` for rules that block known AI crawlers, and confirm important pages render their full content without requiring JavaScript execution that a crawler might skip. Server-rendered or statically generated content is the safest baseline.
+
+**2. Make entities explicit and consistent.** Name the company, product, or concept the same way every time rather than relying on pronouns after the first mention. Add `Organization`, `Person`, or `Product` schema where it genuinely matches what the page is about.
+
+**3. Write passages that stand alone.** For every core claim, ask whether a reader (or a system) could read only that paragraph, with no preceding context, and still get a complete and correct answer. If a paragraph depends on the three sentences before it to make sense, split the dependent information out or restate the minimum needed context inline.
+
+**4. Add structured data where it matches the content's real shape.** `FAQPage` schema for content that is genuinely structured as question and direct answer. `HowTo` schema for genuinely sequential instructions. Never add markup that claims a shape the visible content does not actually have; mismatched schema is a trust signal in the wrong direction once discovered.
+
+**5. Build topical depth, not just page count.** A single comprehensive page, or a well-linked cluster of pages that together cover a topic from multiple angles, gives an embedding model a clearer, more consistent signal of what a site is authoritative about than many thin, overlapping pages. This is the practical core of [Semantic SEO](/docs/8-search-ai-visibility/semantic-seo/topic-modeling-and-search-intent/).
+
+**6. Audit citation, not just rank.** Traditional rank tracking does not tell you whether an AI system is citing you. The direct way to find out is to run a representative, fixed set of real prompts against the major AI products on a recurring schedule and record whether, and how accurately, your content is mentioned.
+
+**7. Treat it as ongoing maintenance, not a one-time project.** Retrieval behavior changes as these products update their own retrieval and ranking logic. A page that gets cited today is not guaranteed to keep being cited without re-checking.
+
+## Common Mistakes
+
+**Treating AI SEO as a keyword problem.** Keyword density does nothing for semantic retrieval and can actively hurt extractability by making passages read as repetitive rather than clear.
+
+**Blocking AI crawlers without understanding the tradeoff.** Some teams block AI crawlers reflexively, out of a general concern about content reuse, without registering that the same block removes any chance of being cited or recommended by that system. This is a legitimate choice for some businesses, but it should be a deliberate one, not a default.
+
+**Writing content with no extractable passage.** Long, flowing prose that never states a claim plainly and completely in one place can be excellent to read and still be functionally invisible to retrieval-based systems.
+
+**Confusing AEO and GEO.** Optimizing only for one-line snippet answers when the real opportunity is a longer, synthesized citation, or the reverse, wastes effort aimed at the wrong kind of query.
+
+**Schema that misrepresents the page.** Marking up content as an FAQ when it is not actually structured as questions and answers, or as a HowTo when the steps are not truly sequential, is detectable and erodes exactly the trust signal structured data is meant to build.
+
+**Ignoring the parametric-versus-retrieval distinction.** Expecting a brand-new page to immediately change what a model "knows" confuses training-time knowledge with retrieval-time access. The realistic, controllable goal is retrieval, not appearing in a future model's frozen training data.
+
+## Practical Examples
+
+The clearest way to see the difference between AEO- and GEO-ready writing and ordinary prose is a direct rewrite.
+
+**Before**, written for a human reading start to finish, but hard to retrieve or quote on its own:
+
+> "As we mentioned earlier, this really depends on a few things, but generally speaking, most teams find that it takes a while before things start to click, and the exact timeline can vary a lot depending on the situation."
+
+This sentence has no self-contained claim. It refers back to earlier context ("as we mentioned earlier"), never states a concrete fact, and would tell a retrieval system nothing usable in isolation.
+
+**After**, rewritten as a self-contained, quotable passage:
+
+> "Most teams see their first measurable results from a new content strategy within three to six months, because search and AI systems need time to crawl, index, and build up enough signal about a page before ranking or citing it."
+
+This version states a concrete claim, gives a plausible mechanism for the claim, and would make sense to a reader who saw only this one sentence, which is exactly what a retrieval step needs.
+
+A second example: turning a plain paragraph into `FAQPage`-eligible structure. A page that already contains the sentence "Customer Acquisition Cost (CAC) is the total sales and marketing cost required to acquire one new customer" is a strong candidate for an FAQ entry with the question "What is Customer Acquisition Cost?" paired with that exact sentence as the answer. Marking that pairing up with `FAQPage` schema gives a system an explicit, unambiguous question-answer pair instead of asking it to infer one from surrounding prose.
+
+## Key Takeaways
+
+- AI SEO is not a replacement for traditional SEO. It is an additional layer that requires content to be accessible, semantically retrievable at the passage level, and quotable, on top of the crawlability and indexability traditional SEO already requires.
+- AI search systems retrieve passages using semantic similarity (embeddings), not just keyword matching, then generate an answer from what they retrieve, typically through some form of Retrieval-Augmented Generation.
+- AEO targets narrow, direct-answer extraction. GEO targets citation inside longer, synthesized answers. They reward different kinds of writing.
+- A model's frozen training-time knowledge and its live retrieval capability are different things. New content can become retrievable almost immediately; it does not change what a model was trained on.
+- The most common failure is content that is technically accessible and well-indexed but contains no single passage that stands on its own well enough to be lifted and quoted.
+- Structured data, consistent entity naming, and genuine topical depth all reduce the ambiguity a retrieval or generation system has to resolve, but none of them substitute for clear, self-contained writing.
+
+## Frequently Asked Questions
+
+**Is AI SEO a replacement for traditional SEO?**
+No. Traditional crawlability, indexability, and page experience remain prerequisites. AI SEO adds passage-level retrievability and quotability on top of that foundation, it does not replace it.
+
+**Should I block AI crawlers like GPTBot?**
+That depends on whether being cited or recommended by that system is valuable to the business. Blocking a crawler removes any chance of appearing in that system's answers. It is a legitimate decision for some content, but it should be made deliberately, with that tradeoff in mind, rather than by default.
+
+**Does adding structured data guarantee I'll be cited?**
+No. Structured data reduces ambiguity and helps a system disambiguate entities and facts faster, but citation still depends on whether the content is accessible, semantically relevant to the query, and contains a genuinely quotable passage.
+
+**How do I measure whether AI SEO is working?**
+Traditional rank tracking will not show this. Run a fixed, representative set of real prompts against the major AI products on a recurring schedule and record whether, and how accurately, your content is mentioned or cited.
+
+**Do I need separate content for AEO and GEO?**
+Not necessarily separate content, but different structuring within it. A page can include both a crisp, self-contained definition (serving AEO) and a fuller, multi-angle explanation (serving GEO) without contradiction.
+
+**Will this replace clicks and traffic entirely?**
+Some queries that used to generate a click now get fully answered without one, which is a genuine shift. Other queries, especially ones requiring more depth than a synthesized answer provides, still send meaningful traffic through as citations. The realistic expectation is a change in the mix and intent of traffic, not its disappearance.
+
+## Related Knowledge
+
+- [Entity SEO](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/entity-disambiguation/)
+- [Semantic SEO](/docs/8-search-ai-visibility/semantic-seo/topic-modeling-and-search-intent/)
+- [Structured Data](/docs/8-search-ai-visibility/technical-health-structured-data/structured-data-schema-markup/)
+- [Knowledge Graphs](/docs/8-search-ai-visibility/entity-seo-knowledge-graphs/knowledge-panel-presence/)
+- [Technical SEO](/docs/8-search-ai-visibility/technical-health-structured-data/technical-seo/)
+- [Information Retrieval](/docs/8-search-ai-visibility/information-retrieval-rag/embeddings-and-vector-search/)
+- [Retrieval-Augmented Generation (RAG)](/docs/8-search-ai-visibility/information-retrieval-rag/retrieval-mechanics/)
+- [AI Search](/docs/8-search-ai-visibility/generative-engine-optimization-geo/ai-search-overview/)
+- [Large Language Models](/docs/9-ai-augmented-marketing/ai-fundamentals-for-marketers/what-an-llm-is/)
+- [Prompt Engineering](/docs/9-ai-augmented-marketing/prompting-context/prompt-engineering/)
