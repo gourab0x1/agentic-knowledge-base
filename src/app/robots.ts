@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/shared';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/resources/api/'],
       },
     ],
-    sitemap: 'https://kynetiq-resources.vercel.app/resources/sitemap.xml',
+    sitemap: `${siteUrl}/resources/sitemap.xml`,
   };
 }

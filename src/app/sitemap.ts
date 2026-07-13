@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { isPublished } from '@/lib/publication';
+import { siteUrl } from '@/lib/shared';
 import { source } from '@/lib/source';
 import { essaysSource } from '@/lib/essays-source';
 import { playbooksSource } from '@/lib/playbooks-source';
@@ -12,8 +13,6 @@ import { librarySource } from '@/lib/library-source';
 import { researchSource } from '@/lib/research-source';
 import { directorySource } from '@/lib/directory-source';
 import { glossarySource } from '@/lib/glossary-source';
-
-const SITE_URL = 'https://kynetiq-resources.vercel.app';
 
 // All 12 collections, filtered to Published content only via the same
 // isPublished() check that drives noindex (src/lib/publication.ts) - one
@@ -39,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   return pages.map((page) => ({
-    url: `${SITE_URL}/resources${page.url}`,
+    url: `${siteUrl}/resources${page.url}`,
     changeFrequency: 'weekly',
     priority: 0.5,
   }));

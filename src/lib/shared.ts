@@ -4,7 +4,7 @@ export const docsRoute = '/docs';
 export const docsImageRoute = '/resources/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
-export const siteUrl = 'https://kynetiq-resources.vercel.app';
+export const siteUrl = 'https://www.kynetiqlabs.com';
 
 // Stable @id anchors for the sitewide Organization/WebSite JSON-LD (declared
 // once, see buildSiteJsonLd in @/lib/json-ld). Per-page JSON-LD references

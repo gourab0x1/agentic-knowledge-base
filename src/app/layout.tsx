@@ -4,6 +4,7 @@ import { Inter, Manrope } from 'next/font/google';
 import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/site-header';
 import { buildSiteJsonLd, toJsonLdScript } from '@/lib/json-ld';
+import { siteUrl } from '@/lib/shared';
 import { GoogleTagManager } from '@next/third-parties/google';
 
 const GTM_ID = 'GTM-WBKRHNQN';
@@ -19,7 +20,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kynetiq-resources.vercel.app'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Kynetiq Labs Knowledge Base',
     template: '%s | Kynetiq Labs',
