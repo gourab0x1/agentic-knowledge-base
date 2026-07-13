@@ -13,6 +13,7 @@ export function folderIconPlugin(): LoaderPlugin {
   function replaceIcon<T extends { icon?: unknown }>(node: T): T {
     if (node.icon === undefined || typeof node.icon === 'string') {
       node.icon = createElement('img', {
+        key: 'folder-icon',
         src: '/resources/folder.png',
         alt: '',
         width: 16,
