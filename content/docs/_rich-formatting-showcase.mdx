@@ -1,0 +1,102 @@
+---
+title: "Rich Formatting Showcase"
+description: "Internal preview of every rich-formatting component available to content authors. Not real content."
+status: Draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn">
+Internal preview only - demonstrates every rich-formatting component in one place. Not a real article, and excluded from search, sitemap, and llms.txt via its Draft status.
+</Callout>
+
+## Tabs
+
+<Tabs items={['Before', 'After']}>
+<Tab value="Before">
+"As we mentioned earlier, this really depends on a few things, but generally speaking, most teams find that it takes a while before things start to click."
+</Tab>
+<Tab value="After">
+"Most teams see their first measurable results from a new content strategy within three to six months, because search and AI systems need time to crawl, index, and build up enough signal about a page."
+</Tab>
+</Tabs>
+
+## Steps
+
+<Steps>
+<Step>Confirm the page is crawlable and accessible.</Step>
+<Step>Make entities explicit and consistent throughout.</Step>
+<Step>Write passages that stand alone out of context.</Step>
+</Steps>
+
+## Folder / File Tree
+
+<Files>
+<Folder name="ai-seo-skill" defaultOpen>
+  <File name="SKILL.md" />
+  <File name="checklist.md" />
+</Folder>
+</Files>
+
+## Accordion
+
+<Accordions>
+<Accordion title="What is AEO?">
+Answer Engine Optimization - structuring content to be extracted as a direct answer by AI assistants and featured snippets.
+</Accordion>
+<Accordion title="What is GEO?">
+Generative Engine Optimization - earning citation and recommendation inside a longer, synthesized AI answer.
+</Accordion>
+</Accordions>
+
+## TypeTable
+
+<TypeTable
+  type={{
+    genre: { description: 'Which of the nine Knowledge Model genres this piece belongs to', type: 'string' },
+    status: { description: 'Draft, In Review, Published, or Deprecated', type: 'string' },
+  }}
+/>
+
+## StatBlock
+
+<StatBlock
+  value="73%"
+  label="of B2B buyers say they research three or more vendors before ever contacting sales"
+  source="Illustrative figure for preview purposes"
+/>
+
+## Rating
+
+Tool comparison example: <Rating value={4} /> (4 out of 5)
+
+## Funnel
+
+<Funnel
+  stages={[
+    { label: 'Visitors', value: 10000 },
+    { label: 'Leads', value: 1200 },
+    { label: 'MQLs', value: 400 },
+    { label: 'Customers', value: 80 },
+  ]}
+/>
+
+## Quadrant
+
+<Quadrant
+  xLabel="Effort"
+  yLabel="Impact"
+  items={[
+    { label: 'Fix Technical SEO', x: 25, y: 85 },
+    { label: 'Rewrite Homepage', x: 75, y: 80 },
+    { label: 'New Blog Category', x: 60, y: 30 },
+    { label: 'Redesign Logo', x: 40, y: 10 },
+  ]}
+/>
+
+## Mermaid
+
+<Mermaid chart={`flowchart LR
+  A[Draft written] --> B{Reviewed?}
+  B -->|Yes| C[Published]
+  B -->|No| D[Back to author]`} />

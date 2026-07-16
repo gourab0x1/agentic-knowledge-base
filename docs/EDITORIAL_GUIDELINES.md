@@ -187,6 +187,14 @@ optional; padding to hit it with filler is equally unacceptable. If a
 topic genuinely can't sustain 600 words of non-padded content, it's a
 sign the subtopic is scoped too narrowly, not a license to publish short.
 
+**Formatting within the default skeleton:** Reference content is prose
+and headings only, per the hierarchy rule in Section 11. Procedural
+content sharing this same skeleton renders any genuinely sequential
+material (the steps of a Playbook, SOP, or Checklist) using the `Steps`
+component rather than a plain numbered list - the same content, rendered
+as something a reader can visually track progress through rather than a
+wall of numbered paragraphs.
+
 **How other genres depart from this, on purpose:**
 
 - **Argued Knowledge** does not use this skeleton at all. Prose only. No
@@ -200,10 +208,37 @@ sign the subtopic is scoped too narrowly, not a license to publish short.
   when, at what sample size) before the finding itself, not after.
 - **Catalog Knowledge** is structured as comparison: criteria stated
   first, then entries evaluated consistently against those same
-  criteria - never a different rubric per entry.
+  criteria - never a different rubric per entry. The comparison itself is
+  a markdown table (already styled site-wide); the `Rating` component
+  drops into a table cell wherever a criterion is a score rather than a
+  fact, so evaluative and factual criteria stay visually distinct from
+  each other.
 - **Craft Library** entries are short: the example itself plus one to
   three sentences on why it works. Never expanded into a full article
   around a single example.
+- **Curated External Knowledge** (Book Notes) opens with the book and
+  author named directly, plus a link to it, and one or two sentences on
+  why it's on this platform at all. The body is Key Takeaways - three or
+  more distinct ideas from the book, each a real H3 per the heading
+  hierarchy rule in Section 11, never a single wall of summary. It closes
+  with who should actually read the full book. Every idea presented is
+  explicitly the book's own view being reported, not Kynetiq's - this
+  genre never slides into Argued Knowledge's first-person voice
+  (Section 3), and never presents a summarized claim as something this
+  platform itself is asserting.
+- **Executable Knowledge** (AI Skills: Claude Skills, Cursor Rules,
+  prompts, agent workflows) states what it does and when to use it in the
+  introduction, exactly like Reference content - the difference starts
+  after that. The actual skill content (the prompt, the rule, the
+  instructions) is the piece's centerpiece, shown as a real code block, or
+  as a `Files`/`Folder` tree when it's a genuine multi-file skill, never
+  paraphrased in prose. Installation or usage is a `Steps` sequence, not a
+  paragraph. It closes with a stated limitation or two - what this skill
+  doesn't handle, or when it breaks - since a reader has to know, before
+  they run something, what they're actually engaging with: this genre is
+  read and then invoked, never just read (see the Knowledge Model's
+  guardrail against Executable Knowledge borrowing Procedural Knowledge's
+  passive framing).
 
 ---
 
@@ -317,12 +352,42 @@ are almost always clearer than the equivalent paragraph of prose for
 side-by-side comparison, and should be preferred over prose in that
 situation, not the other way around.
 
+**Tabs** switch between parallel variations of the same thing - a
+Before/After rewrite, platform-specific instructions, alternative
+approaches to the same problem. Never used to hide content every reader
+actually needs to see; if a reader would reasonably want both tabs'
+content at once, it isn't a tabs situation.
+
+**Steps** render genuinely sequential, ordered material - the steps of a
+Playbook, SOP, or Checklist - as something a reader can visually track
+progress through, rather than a plain numbered list. Reserved for
+material actually meant to be followed in order, the same test Section 4
+applies to when a section becomes H3s versus stays prose.
+
+**Folder and file trees** (`Files`/`Folder`/`File`) show a real directory
+or file structure - an AI Skill's actual file layout, a Template's
+deliverable structure. Never used decoratively for content that isn't
+actually structured as files.
+
+**Stat blocks and ratings** (`StatBlock`, `Rating`) present a single
+number or score with enough visual weight to be scanned, not buried
+mid-sentence. `StatBlock` always carries a citation via its `source` prop
+when the underlying claim is disputable, per Section 7. `Rating` is a
+scoring primitive for Catalog content, dropped inside a table cell - never
+a replacement for the table itself.
+
 **Diagrams and flowcharts** are used only when a process or relationship
 is genuinely easier to see than to read. A diagram never *replaces* the
 prose explanation - it supplements it. The prose must stand alone and
 remain fully correct even if the diagram is stripped out entirely, both
 for accessibility and because a retrieval system extracting a passage
-cannot see the diagram at all.
+cannot see the diagram at all. In practice: `Funnel` and `Quadrant` for
+the two shapes that recur constantly in marketing content (conversion
+funnels, prioritization or positioning matrices), and `Mermaid`,
+authored as plain text, for anything more bespoke - a Playbook's
+branching decision tree, a sequence diagram. Never an image file for
+something that could be one of these instead; a diagram-as-code stays
+editable and accessible in a way a screenshot of a diagram never is.
 
 **Screenshots** are used sparingly, only when an actual interface is
 genuinely the fastest way to communicate something UI-specific. Every
@@ -567,6 +632,9 @@ Every piece must pass all of the following before publication:
       (Section 7)
 - [ ] Any visual supplements rather than replaces the prose it
       accompanies (Section 8)
+- [ ] Rich formatting (tables, tabs, steps, diagrams, folder trees) is
+      used wherever the content is genuinely structured that way, not
+      left as plain prose by default (Section 8)
 - [ ] Examples are real where verifiable; fictional examples are
       unmistakably labeled as such (Section 9)
 - [ ] Zero fabricated statistics, zero fabricated case studies or

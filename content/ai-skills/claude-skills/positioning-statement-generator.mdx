@@ -1,0 +1,80 @@
+---
+title: "Positioning Statement Generator (Claude Skill)"
+description: "Illustrative example of the AI Skills format: a Claude Skill that drafts a first-pass product positioning statement from a structured set of inputs."
+genre: "Executable"
+kind: "AI Workflow"
+status: Draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="info">
+This is an illustrative example written to demonstrate the AI Skills format and its rich-formatting components, not yet a reviewed, publication-ready piece.
+</Callout>
+
+This skill drafts a first-pass product positioning statement from a short set of structured inputs, using the same process described in [Obviously Awesome](/book-notes/marketing-books/obviously-awesome/): competitive alternatives, unique attributes, value, best-fit customer, and market category.
+
+Use it when a team has never written a positioning statement down, or when an existing one hasn't been revisited since a real trigger - a new competitor, a market shift, a product pivot.
+
+## The Skill
+
+<Files>
+<Folder name="positioning-statement-generator" defaultOpen>
+  <File name="SKILL.md" />
+  <File name="example-output.md" />
+</Folder>
+</Files>
+
+`SKILL.md` contents:
+
+```markdown
+---
+name: positioning-statement-generator
+description: Draft a first-pass product positioning statement from structured inputs (competitive alternatives, unique attributes, target customer). Use when a team needs a positioning starting point to react to and refine, not a final answer.
+---
+
+Ask the user for, in order:
+1. The product name and one-sentence description.
+2. What the target customer would do if this product didn't exist (the
+   real competitive alternative - often a manual process or a different
+   category of tool, not just a named competitor).
+3. Two or three attributes the product has that the alternative doesn't.
+4. The specific customer characteristics most correlated with getting
+   outsized value from those attributes (not "everyone who could use it").
+5. The market category the product should be evaluated against.
+
+Then draft a positioning statement in this exact shape, and nothing else:
+
+"For [best-fit customer], who [current alternative and its limitation],
+[product] is a [market category] that [unique attributes translated into
+customer value] - unlike [the alternative], it [the one differentiator
+that matters most to that customer]."
+
+Flag explicitly if any input is missing or vague rather than inventing a
+plausible-sounding answer to fill the gap.
+```
+
+## How to Use It
+
+<Steps>
+<Step>
+Install the skill by adding `SKILL.md` to your assistant's skills directory.
+</Step>
+<Step>
+Provide the five inputs above - the more specific the competitive
+alternative and target customer, the sharper the draft.
+</Step>
+<Step>
+Treat the output as a first draft to react to and argue with, not a
+finished statement - positioning is a team decision, not something an
+assistant should finalize alone.
+</Step>
+</Steps>
+
+## Limitations
+
+This skill drafts a *starting point*, not a validated positioning statement - it has no access to real customer data, so the "best-fit customer" and "value" inputs are only as accurate as what's typed in. It also doesn't handle re-positioning an existing, shipped product well; it's built for a first draft, not a rewrite of something customers already have an opinion about.
+
+## Related Knowledge
+
+- [Obviously Awesome](/book-notes/marketing-books/obviously-awesome/)
