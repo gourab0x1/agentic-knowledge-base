@@ -634,6 +634,20 @@ div.not-prose:has(> img.folder-card-icon) {
   --fd-docs-height: calc(100dvh - 3.75rem);
 }
 
+/* Bug this actually caused: Fumadocs computes the sidebar's and TOC's own
+   height as --fd-docs-height minus --fd-docs-row-1 (which reads
+   --fd-banner-height). We need --fd-docs-height reduced by SiteHeader's
+   height (above, so the layout doesn't overflow the viewport) AND
+   --fd-docs-row-1 equal to SiteHeader's height (so sticky content inside
+   the sidebar/TOC offsets below it, not underneath it) - but combined,
+   that subtracts SiteHeader's height from the sidebar/TOC twice, leaving
+   a gap at the bottom exactly SiteHeader's height tall. Restore the
+   correct height directly on both elements sharing this formula. */
+[data-sidebar-placeholder],
+#nd-toc {
+  height: calc(100dvh - var(--fd-banner-height)) !important;
+}
+
 /* HomeLayout (Home, Essays) renders its own sticky top-0 header with its
    own logo/search/theme-toggle slots. SiteHeader now includes all of the
    same functionality (search, theme toggle) itself, so this would just be
