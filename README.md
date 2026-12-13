@@ -2,9 +2,9 @@
   <a href="https://www.kynetiqlabs.com">
     <img src="https://www.kynetiqlabs.com/icon-48.png" width="44" height="44" alt="Kynetiq Labs" />
   </a>
-  <h1>Agentic Knowledge Base</h1>
+  <h1>Agentic Knowledgebase System</h1>
   <p>
-    <strong>Modular AI-native knowledge and editorial block system built by Kynetiq Labs.</strong>
+    <strong>Modular AI-native knowledgebase and editorial block system built by Kynetiq Labs.</strong>
   </p>
   <p>
     Designed for two co-equal consumers: human practitioners reading on the web and AI answer engines retrieving structured knowledge over Markdown and machine-readable endpoints.
@@ -14,7 +14,7 @@
     &nbsp;&middot;&nbsp;
     <a href="#knowledge-model">Knowledge Model</a>
     &nbsp;&middot;&nbsp;
-    <a href="#content-taxonomy">Content Blocks</a>
+    <a href="#content-blocks">Content Blocks</a>
     &nbsp;&middot;&nbsp;
     <a href="#machine-retrieval-surface">AI Retrieval</a>
     &nbsp;&middot;&nbsp;
@@ -26,19 +26,19 @@
 
 ## Overview
 
-Most content platforms optimize for a single consumer, treating either human typography or machine legibility as an afterthought. This system treats both as first-class constraints across a permanent, cross-linked knowledge graph rather than chronological blog posts that decay over time.
+Most content platforms optimize for a single consumer, treating either human typography or machine legibility as an afterthought. This system treats both as first-class constraints across a permanent, cross-linked knowledgebase rather than chronological blog posts that decay over time.
 
-Built on **Next.js App Router**, **Fumadocs MDX**, **Zod**, and **FlexSearch**, the platform compiles structured MDX knowledge blocks once and publishes them simultaneously as an editorial web application and an LLM-ready retrieval corpus.
+Built on **Next.js App Router**, **MDX**, **Zod**, and **FlexSearch**, the platform compiles structured MDX knowledge blocks once and publishes them simultaneously as an editorial web application and an LLM-ready retrieval corpus.
 
 ```mermaid
 flowchart TB
-  subgraph Source["Structured Knowledge Graph (content/ & source.config.ts)"]
+  subgraph Source["Structured Knowledgebase (content/ & source.config.ts)"]
     G1["Playbooks, Essays & Research"]
     G2["Case Studies, Reviews & AI Skills"]
     G3["Templates, Directory, Glossary & Library"]
   end
 
-  Source --> Engine["Fumadocs MDX + Metadata & Taxonomy Validation"]
+  Source --> Engine["MDX Compiler + Zod Schema & Taxonomy Validation"]
 
   Engine --> Human["Human Web Surface (Next.js App Router)"]
   Engine --> Machine["AI Retrieval Surface"]
@@ -109,7 +109,7 @@ Every route is engineered for deterministic extraction by search crawlers and LL
 ├── README.md
 ├── package.json
 ├── next.config.mjs
-├── source.config.ts                     # Fumadocs MDX collection schemas
+├── source.config.ts                     # MDX collection schemas & frontmatter validation
 ├── proxy.ts                             # Base-path / reverse-proxy integration helpers
 ├── content/                             # 12 modular MDX knowledge collections
 ├── docs/                                # Architecture & editorial specifications
@@ -138,7 +138,7 @@ Every route is engineered for deterministic extraction by search crawlers and LL
 ## Local Development
 
 ```bash
-# Install dependencies (triggers fumadocs-mdx generation via postinstall)
+# Install dependencies and generate MDX collections
 npm install
 
 # Run local development server
