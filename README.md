@@ -10,7 +10,7 @@
     Designed for two co-equal consumers: human practitioners reading on the web and AI answer engines retrieving structured knowledge over Markdown and machine-readable endpoints.
   </p>
   <p>
-    <a href="#system-architecture">Architecture</a>
+    <a href="#overview">Architecture</a>
     &nbsp;&middot;&nbsp;
     <a href="#knowledge-model">Knowledge Model</a>
     &nbsp;&middot;&nbsp;
